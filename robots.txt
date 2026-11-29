@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wtkrodrigo.github.io/scanp4je-site/sitemap.xml
