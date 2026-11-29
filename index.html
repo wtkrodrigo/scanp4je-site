@@ -208,12 +208,11 @@
       box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
     }
 
-    /* BARRA DE LOGIN NO TOPO */
     .auth-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: rgba(15, 23, 42, 0.88);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -227,7 +226,7 @@
       border-radius: 7px;
       padding: 6px 10px;
       font-size: 12px;
-      width: 125px;
+      width: 115px;
     }
 
     .auth-input:focus {
@@ -241,10 +240,32 @@
       font-weight: 800;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       border: none;
       border-radius: 7px;
-      padding: 7px 12px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .auth-btn-sec {
+      background: rgba(37, 99, 235, 0.32);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 11px;
+      border-radius: 7px;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .auth-btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-weight: 700;
+      font-size: 11px;
+      border-radius: 7px;
+      padding: 6px 9px;
       cursor: pointer;
     }
 
@@ -698,7 +719,6 @@
       border-bottom: none;
     }
 
-    /* DOIS BOTÕES 50% / 50% */
     .plan-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -818,7 +838,6 @@
       overflow: hidden;
     }
 
-    /* IMAGEM SEM ZOOM E SEM RECORTE */
     .shot-img {
       height: 175px;
       overflow: hidden;
@@ -1104,12 +1123,13 @@
           <span>SCANP4JÉ</span>
         </a>
 
-        <!-- LOGIN E SENHA VISÍVEIS NO TOPO -->
         <div id="auth-area-topo">
           <form id="form-login-topo" class="auth-bar" onsubmit="fazerLoginTopo(event)">
             <input id="top-login" class="auth-input" type="text" required placeholder="Login" autocomplete="username" />
             <input id="top-senha" class="auth-input" type="password" required placeholder="Senha" autocomplete="current-password" />
             <button type="submit" class="auth-btn">Entrar</button>
+            <button type="button" class="auth-btn-sec" onclick="abrirModalConta('cadastro')">Cadastrar</button>
+            <button type="button" class="auth-btn-ghost" onclick="abrirModalConta('recuperar')">Recuperar</button>
             <span id="top-login-erro" class="auth-msg"></span>
           </form>
 
@@ -1137,9 +1157,8 @@
         </nav>
       </div>
     </header>
-
+    <!-- ==================== PARTE 2 ==================== -->
     <main class="container">
-      <!-- RESUMO DO PLANO ATIVO DA CONTA LOGADA -->
       <div id="plano-ativo-banner" class="plano-ativo-banner">
         <div>
           <strong style="color: #ffffff;">Plano Ativo na Conta &amp; Programa:</strong>
@@ -1337,7 +1356,8 @@
           </div>
         </div>
       </section>
-
+<!-- ==================== FIM PARTE 2 ==================== -->
+      <!-- ==================== PARTE 3 ==================== -->
       <!-- SCANS FEITOS -->
       <section class="section" id="scans-feitos">
         <div class="section-head">
@@ -1449,6 +1469,41 @@
         ScanP4jÉ v1.1.6 • Scanner de Cheater, Hack e Demo CS 1.6
       </footer>
     </main>
+  </div>
+
+  <!-- MODAL DE CADASTRO E RECUPERAÇÃO DE SENHA -->
+  <div id="conta-modal-backdrop" class="pix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="conta-modal-titulo">
+    <div class="pix-modal">
+      <div class="pix-modal-head">
+        <h3 id="conta-modal-titulo">Criar Conta</h3>
+        <button type="button" class="pix-close-btn" onclick="fecharModalConta()">✕</button>
+      </div>
+
+      <form id="form-cadastro-conta" onsubmit="cadastrarNovaConta(event)">
+        <label class="pix-label" for="reg-nome">Seu Nome</label>
+        <input id="reg-nome" class="pix-input" type="text" required placeholder="Nome completo ou apelido" />
+
+        <label class="pix-label" for="reg-login">Login</label>
+        <input id="reg-login" class="pix-input" type="text" required placeholder="Escolha seu login" />
+
+        <label class="pix-label" for="reg-email">E-mail (para recuperar senha)</label>
+        <input id="reg-email" class="pix-input" type="email" required placeholder="seu@email.com" />
+
+        <label class="pix-label" for="reg-senha">Senha</label>
+        <input id="reg-senha" class="pix-input" type="password" required placeholder="Crie uma senha" />
+
+        <button type="submit" id="btn-enviar-cadastro" class="pix-btn-confirm">Criar conta</button>
+      </form>
+
+      <form id="form-recuperar-conta" style="display: none;" onsubmit="recuperarSenhaPorEmail(event)">
+        <label class="pix-label" for="rec-email">E-mail cadastrado na conta</label>
+        <input id="rec-email" class="pix-input" type="email" required placeholder="Digite seu e-mail" />
+
+        <button type="submit" class="pix-btn-confirm">Buscar dados da conta</button>
+      </form>
+
+      <div id="conta-modal-msg" class="pix-status-msg" style="display: none;"></div>
+    </div>
   </div>
 
   <!-- MODAL PIX + CADASTRO AUTOMÁTICO -->
@@ -1605,7 +1660,7 @@
           `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}` +
           `?login=eq.${encodeURIComponent(loginInput)}` +
           `&senha=eq.${encodeURIComponent(senhaInput)}` +
-          `&select=login,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
+          `&select=login,senha,email,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
 
         const resp = await fetch(url, {
           headers: {
@@ -1632,6 +1687,140 @@
       usuarioLogado = null;
       document.getElementById("form-login-topo").reset();
       atualizarInterfaceConta();
+    }
+
+    function abrirModalConta(modo) {
+      const backdrop = document.getElementById("conta-modal-backdrop");
+      const titulo = document.getElementById("conta-modal-titulo");
+      const formCad = document.getElementById("form-cadastro-conta");
+      const formRec = document.getElementById("form-recuperar-conta");
+      const msg = document.getElementById("conta-modal-msg");
+
+      msg.style.display = "none";
+      msg.textContent = "";
+
+      if (modo === "recuperar") {
+        titulo.textContent = "Recuperar Acesso pelo E-mail";
+        formCad.style.display = "none";
+        formRec.style.display = "block";
+      } else {
+        titulo.textContent = "Cadastrar Nova Conta";
+        formRec.style.display = "none";
+        formCad.style.display = "block";
+      }
+
+      backdrop.classList.add("aberto");
+    }
+
+    function fecharModalConta() {
+      document.getElementById("conta-modal-backdrop")?.classList.remove("aberto");
+    }
+
+    async function cadastrarNovaConta(event) {
+      event.preventDefault();
+      const nome = document.getElementById("reg-nome").value.trim();
+      const login = document.getElementById("reg-login").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const senha = document.getElementById("reg-senha").value;
+      const msg = document.getElementById("conta-modal-msg");
+      const btn = document.getElementById("btn-enviar-cadastro");
+
+      msg.style.display = "block";
+      msg.className = "pix-status-msg";
+      msg.textContent = "Verificando e criando conta...";
+      btn.disabled = true;
+
+      try {
+        const checkResp = await fetch(
+          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}?login=eq.${encodeURIComponent(login)}&select=login&limit=1`,
+          {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+        const existentes = await checkResp.json().catch(() => []);
+        if (Array.isArray(existentes) && existentes.length > 0) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = "Esse login já está em uso. Escolha outro.";
+          btn.disabled = false;
+          return;
+        }
+
+        const insertResp = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          },
+          body: JSON.stringify({
+            login,
+            senha,
+            email,
+            dono_responsavel: nome,
+            contrato_plano: "Sem plano ativo",
+            ativo: false
+          })
+        });
+
+        const criada = await insertResp.json().catch(() => []);
+        if (!insertResp.ok) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = criada?.message || "Não foi possível cadastrar agora. Verifique as permissões da tabela acessos.";
+          btn.disabled = false;
+          return;
+        }
+
+        const conta = Array.isArray(criada) && criada[0]
+          ? criada[0]
+          : { login, email, dono_responsavel: nome, ativo: false, contrato_plano: "Sem plano ativo" };
+        usuarioLogado = conta;
+        atualizarInterfaceConta();
+        msg.className = "pix-status-msg ok";
+        msg.textContent = "Conta criada com sucesso! Você já está logado e pode pagar via Pix.";
+        btn.disabled = false;
+      } catch (e) {
+        msg.className = "pix-status-msg erro";
+        msg.textContent = "Erro de rede ao cadastrar conta.";
+        btn.disabled = false;
+      }
+    }
+
+    async function recuperarSenhaPorEmail(event) {
+      event.preventDefault();
+      const email = document.getElementById("rec-email").value.trim();
+      const msg = document.getElementById("conta-modal-msg");
+      msg.style.display = "block";
+      msg.className = "pix-status-msg";
+      msg.textContent = "Buscando conta...";
+
+      try {
+        const resp = await fetch(
+          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}?email=eq.${encodeURIComponent(email)}&select=login,senha,contrato_plano,ativo&limit=1`,
+          {
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+        const dados = await resp.json().catch(() => []);
+        if (!resp.ok || !Array.isArray(dados) || dados.length === 0) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = "Nenhuma conta encontrada com esse e-mail.";
+          return;
+        }
+
+        const acc = dados[0];
+        msg.className = "pix-status-msg ok";
+        msg.textContent = `Conta encontrada — Login: ${acc.login} | Senha: ${acc.senha} | Status: ${acc.ativo ? "Ativo" : "Inativo"}`;
+      } catch (e) {
+        msg.className = "pix-status-msg erro";
+        msg.textContent = "Erro ao buscar recuperação.";
+      }
     }
 
     function alternarDetalheLinha(idLinha, botao) {
@@ -2031,6 +2220,16 @@
     }
 
     async function iniciarCompraPix(codigoPlano) {
+      if (!usuarioLogado || !usuarioLogado.login) {
+        const msgTopo = document.getElementById("top-login-erro");
+        if (msgTopo) {
+          msgTopo.textContent = "Faça login ou cadastre-se para pagar com Pix.";
+        }
+        document.getElementById("top-login")?.focus();
+        alert("Para pagar via Pix, faça login na sua conta no topo do site (ou cadastre-se). Se preferir, você pode contratar pelo WhatsApp.");
+        return;
+      }
+
       limparTimersPix();
       pagamentoAprovadoAtual = false;
       pedidoPixAtual = null;
@@ -2061,6 +2260,11 @@
       setStatusPix("Conectando ao Mercado Pago para gerar o Pix...", "");
       backdrop.classList.add("aberto");
 
+      const emailValido =
+        usuarioLogado.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(usuarioLogado.email.trim())
+          ? usuarioLogado.email.trim()
+          : `${String(usuarioLogado.login).replace(/[^a-zA-Z0-9._-]/g, "") || "cliente"}@scanpaje.com.br`;
+
       try {
         const resp = await fetch(`${SUPABASE_URL}/functions/v1/criar-pix-mp`, {
           method: "POST",
@@ -2071,7 +2275,9 @@
           },
           body: JSON.stringify({
             plano: codigoPlano,
-            login: usuarioLogado?.login || null
+            login: usuarioLogado.login,
+            email: emailValido,
+            payer_email: emailValido
           })
         });
 
@@ -2227,10 +2433,13 @@
       }
     }
 
+// ==================== PARTE 4 ====================
     atualizarInterfaceConta();
     renderizarScansFeitos();
     sincronizarRegistrosSupabase();
     sincronizarServidoresAtivosSupabase();
+// ==================== FIM PARTE 4 ====================
   </script>
 </body>
 </html>
+<!-- ==================== FIM PARTE 3 ==================== -->
