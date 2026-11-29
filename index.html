@@ -130,7 +130,7 @@
     .container {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px 84px;
+      padding: 0 20px 36px;
     }
 
     .topbar {
@@ -138,19 +138,19 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(14px);
-      background: rgba(3, 7, 18, 0.86);
+      background: rgba(3, 7, 18, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -183,7 +183,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 8px;
       color: #cbd5e1;
       border: 1px solid transparent;
@@ -203,766 +203,89 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
     }
 
-    .nav-download:hover {
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.65);
-    }
-
-    .hero {
-      padding: 40px 0 24px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(7, 15, 33, 0.78);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4.4vw, 44px);
-      line-height: 1.12;
-      font-weight: 900;
-      margin-bottom: 14px;
-      color: #ffffff;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
-    }
-
-    .hero h1 span {
-      display: block;
-      background: linear-gradient(90deg, #60a5fa, #22d3ee, #fb923c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: #f1f5f9;
-      font-size: 15px;
-      margin-bottom: 22px;
-      max-width: 610px;
-      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.9);
-    }
-
-    .cta-row {
+    /* BARRA DE LOGIN NO TOPO */
+    .auth-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-neon {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #0284c7);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 14px 22px;
-      border-radius: 10px;
-      border: 1px solid rgba(96, 165, 250, 0.65);
-      box-shadow: 0 0 22px rgba(37, 99, 235, 0.55);
-      transition: 0.2s ease;
-    }
-
-    .btn-neon:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(251, 146, 60, 0.45), 0 0 24px rgba(56, 189, 248, 0.55);
-    }
-
-    .btn-ghost {
-      background: rgba(7, 15, 33, 0.85);
-      color: #f8fafc;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      transition: 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .program-box {
-      background: rgba(5, 11, 24, 0.88);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.8);
-    }
-
-    .program-box-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .program-box-img {
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: #020617;
-    }
-
-    .program-box-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.38);
-      transform-origin: center center;
-    }
-
-    .program-box-caption {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .cs16-box {
-      background: rgba(5, 11, 24, 0.9);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.75);
-    }
-
-    .cs16-thumb {
-      width: 132px;
-      height: 82px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: #070e1f;
-    }
-
-    .cs16-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-    }
-
-    .cs16-info strong {
-      display: block;
-      font-size: 13px;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .cs16-info span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .section {
-      margin-top: 34px;
-    }
-
-    .section-head {
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
-      font-size: 23px;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-    }
-
-    .section-head p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .panel-box {
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.65);
-      overflow-x: auto;
+      border-radius: 10px;
+      padding: 6px 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--bg-soft);
-      color: var(--cyan);
+    .auth-input {
+      background: rgba(3, 7, 18, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 7px;
+      padding: 6px 10px;
       font-size: 12px;
+      width: 125px;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .auth-btn {
+      background: linear-gradient(135deg, #0284c7, var(--cyan));
+      color: #030712;
+      font-weight: 800;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      cursor: pointer;
     }
 
-    .empty-row {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px 14px;
-      font-size: 13px;
-    }
-
-    .badge-ban {
-      background: var(--danger-bg);
+    .auth-btn-sair {
+      background: rgba(220, 38, 38, 0.22);
       color: var(--danger);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-block;
-    }
-
-    .badge-scan {
-      background: var(--scan-bg);
-      color: var(--scan-badge);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-block;
-    }
-
-    .badge-clean {
-      background: var(--clean-bg);
-      color: var(--clean-badge);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-block;
-    }
-
-    .pagination-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .pagination-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .page-btn {
-      background: rgba(15, 23, 42, 0.9);
-      color: #e2e8f0;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
       font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .page-btn:hover:not(:disabled) {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .page-btn.ativa {
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      color: #ffffff;
-      border-color: rgba(96, 165, 250, 0.7);
-    }
-
-    .page-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .promo-banner {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #fed7aa;
-      background: rgba(234, 88, 12, 0.22);
-      border: 1px solid rgba(251, 146, 60, 0.5);
-    }
-
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      margin-top: 14px;
-    }
-
-    .plan-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.7);
-      transition: 0.2s ease;
-    }
-
-    .plan-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
-
-    .plan-card.destaque {
-      border: 1px solid rgba(251, 146, 60, 0.65);
-      box-shadow: 0 12px 34px rgba(234, 88, 12, 0.22);
-    }
-
-    .plan-tag {
-      display: inline-block;
       font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
-
-    .plan-card.destaque .plan-tag {
-      color: var(--fire-core);
-    }
-
-    .plan-card h3 {
-      font-size: 21px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .plan-duracao {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .plan-price {
-      font-size: 32px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .plan-price span {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .plan-features {
-      list-style: none;
-      margin-bottom: 18px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-    }
-
-    .plan-features li {
-      padding: 4.5px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .plan-features li:last-child {
-      border-bottom: none;
-    }
-
-    .btn-wpp-plan {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--wpp-dark), var(--wpp));
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1px solid rgba(74, 222, 128, 0.55);
-      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+      border-radius: 7px;
+      padding: 6px 10px;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .btn-wpp-plan:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-detalhe {
-      background: rgba(37, 99, 235, 0.22);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
+    .auth-msg {
+      font-size: 11px;
+      color: var(--danger);
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .btn-detalhe:hover {
-      background: rgba(37, 99, 235, 0.38);
-      color: #ffffff;
-    }
-
-    .detalhe-linha {
+    .plano-ativo-banner {
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(7, 15, 33, 0.9);
+      border: 1px solid var(--border-strong);
       display: none;
-      background: rgba(4, 10, 24, 0.85);
-    }
-
-    .detalhe-linha.aberta {
-      display: table-row;
-    }
-
-    .detalhe-card {
-      padding: 12px 14px;
-      border-left: 3px solid var(--cyan);
-      background: rgba(15, 23, 42, 0.92);
-      border-radius: 8px;
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .detalhe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px 16px;
-      margin-top: 8px;
-    }
-
-    .detalhe-item strong {
-      color: var(--cyan);
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .tech-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .tech-card h3 {
-      color: #ffffff;
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    .tech-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 16px;
-    }
-
-    .shot {
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .shot-img {
-      height: 170px;
-      overflow: hidden;
-      background: #020617;<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScanP4jÉ v1.1.6 — Scanner de Cheater, Hack e Demo CS 1.6</title>
-  <meta
-    name="description"
-    content="ScanP4jÉ v1.1.6 para Counter-Strike 1.6. Scanner para pegar cheater, hack, aimbot, wallhack, speed hack, macro e análise de demo. Veja banidos, servidores ativos e scans feitos."
-  />
-  <meta name="google-site-verification" content="hjNq8lchR4LubrlEzOHGvrLmNW_BdFjwXy_u7De4J7U" />
-  <style>
-    :root {
-      --bg-void: #030712;
-      --bg-card: rgba(7, 15, 33, 0.78);
-      --bg-soft: rgba(14, 28, 58, 0.82);
-      --border: rgba(56, 189, 248, 0.28);
-      --border-strong: rgba(59, 130, 246, 0.55);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --blue: #2563eb;
-      --blue-bright: #3b82f6;
-      --cyan: #22d3ee;
-      --fire-core: #fb923c;
-      --danger: #f87171;
-      --danger-bg: rgba(220, 38, 38, 0.18);
-      --scan-badge: #60a5fa;
-      --scan-bg: rgba(37, 99, 235, 0.24);
-      --clean-badge: #34d399;
-      --clean-bg: rgba(16, 185, 129, 0.18);
-      --wpp: #22c55e;
-      --wpp-dark: #16a34a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-void);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .site-wolf-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-color: var(--bg-void);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .site-wolf-bg img {
-      width: 100vw;
-      height: 100vh;
-      max-width: none;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-      opacity: 0.46;
-      filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
-      -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-      will-change: transform;
-      animation: siteWolfAnim 6s ease-in-out infinite alternate;
-    }
-
-    @keyframes siteWolfAnim {
-      0% {
-        transform: scaleX(-1) scale(0.96);
-        filter: saturate(1.18) contrast(1.06) brightness(0.95);
-      }
-      100% {
-        transform: scaleX(-1) scale(1.02);
-        filter: saturate(1.34) contrast(1.12) brightness(1.06);
-      }
-    }
-
-    .site-tech-fire-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 22% 45%, rgba(251, 146, 60, 0.14), transparent 45%),
-        radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.20), transparent 50%),
-        linear-gradient(180deg, rgba(3, 7, 18, 0.55) 0%, rgba(3, 7, 18, 0.32) 50%, rgba(3, 7, 18, 0.68) 100%),
-        linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
-
-    .site-bottom-embers {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 90px;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        0deg,
-        rgba(239, 68, 68, 0.22) 0%,
-        rgba(251, 146, 60, 0.10) 50%,
-        transparent 100%
-      );
-      animation: emberPulse 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes emberPulse {
-      0% { opacity: 0.65; }
-      100% { opacity: 1; }
-    }
-
-    .layer-above {
-      position: relative;
-      z-index: 2;
-    }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 20px 84px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(3, 7, 18, 0.86);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 16px;
-      color: #ffffff;
+      font-size: 13px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--blue-bright);
-    }
-
-    .nav-links {
+    .plano-ativo-banner.visivel {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-link {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 8px 13px;
-      border-radius: 8px;
-      color: #cbd5e1;
-      border: 1px solid transparent;
-      transition: 0.18s ease;
-    }
-
-    .nav-link:hover {
-      color: #ffffff;
-      border-color: var(--border);
-      background: rgba(37, 99, 235, 0.14);
-    }
-
-    .nav-download {
-      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 9px 16px;
-      border-radius: 8px;
-      box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
-    }
-
-    .nav-download:hover {
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.65);
     }
 
     .hero {
-      padding: 40px 0 24px;
+      padding: 36px 0 24px;
       display: grid;
       grid-template-columns: 1.2fr 0.85fr;
       gap: 28px;
@@ -1029,11 +352,6 @@
       transition: 0.2s ease;
     }
 
-    .btn-neon:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(251, 146, 60, 0.45), 0 0 24px rgba(56, 189, 248, 0.55);
-    }
-
     .btn-ghost {
       background: rgba(7, 15, 33, 0.85);
       color: #f8fafc;
@@ -1081,15 +399,17 @@
       aspect-ratio: 16 / 10;
       border: 1px solid rgba(56, 189, 248, 0.25);
       background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .program-box-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transform: scale(1.38);
-      transform-origin: center center;
+      transform: none;
     }
 
     .program-box-caption {
@@ -1141,7 +461,7 @@
     }
 
     .section {
-      margin-top: 34px;
+      margin-top: 32px;
     }
 
     .section-head {
@@ -1260,12 +580,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .page-btn:hover:not(:disabled) {
-      border-color: var(--cyan);
-      color: var(--cyan);
     }
 
     .page-btn.ativa {
@@ -1384,9 +698,10 @@
       border-bottom: none;
     }
 
+    /* DOIS BOTÕES 50% / 50% */
     .plan-actions {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
@@ -1394,50 +709,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 10px;
       border-radius: 10px;
       background: linear-gradient(135deg, #0284c7, var(--cyan));
       color: #030712;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       border: 1px solid rgba(165, 243, 252, 0.75);
-      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.28);
       cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-pix-plan:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .btn-wpp-plan {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 10px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--wpp-dark), var(--wpp));
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       border: 1px solid rgba(74, 222, 128, 0.55);
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
       cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-wpp-plan:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .btn-detalhe {
@@ -1449,11 +748,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn-detalhe:hover {
-      background: rgba(37, 99, 235, 0.38);
-      color: #ffffff;
     }
 
     .detalhe-linha {
@@ -1524,19 +818,23 @@
       overflow: hidden;
     }
 
+    /* IMAGEM SEM ZOOM E SEM RECORTE */
     .shot-img {
-      height: 170px;
+      height: 175px;
       overflow: hidden;
       background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
     }
 
     .shot-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transform: scale(1.32);
-      transform-origin: center center;
+      transform: none;
     }
 
     .shot-txt {
@@ -1570,12 +868,6 @@
       border-radius: 999px;
       border: 1px solid rgba(134, 239, 172, 0.65);
       box-shadow: 0 8px 26px rgba(22, 163, 74, 0.5);
-      transition: 0.2s ease;
-    }
-
-    .whatsapp-float:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 32px rgba(34, 197, 94, 0.65);
     }
 
     .whatsapp-float svg {
@@ -1639,11 +931,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .pix-close-btn:hover {
-      border-color: var(--danger);
-      color: var(--danger);
     }
 
     .pix-resumo {
@@ -1717,11 +1004,6 @@
       font-size: 13px;
     }
 
-    .pix-input:focus {
-      outline: none;
-      border-color: var(--cyan);
-    }
-
     .pix-btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -1741,10 +1023,6 @@
       cursor: pointer;
     }
 
-    .pix-btn-sec:hover {
-      background: rgba(37, 99, 235, 0.42);
-    }
-
     .pix-btn-confirm {
       width: 100%;
       margin-top: 14px;
@@ -1758,11 +1036,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       cursor: pointer;
-    }
-
-    .pix-btn-confirm:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     .pix-status-msg {
@@ -1797,8 +1070,8 @@
     }
 
     footer {
-      margin-top: 48px;
-      padding-top: 20px;
+      margin-top: 28px;
+      padding: 18px 0 12px;
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 13px;
@@ -1808,7 +1081,10 @@
     @media (max-width: 880px) {
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 28px;
+        padding-top: 24px;
+      }
+      .plan-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1828,6 +1104,24 @@
           <span>SCANP4JÉ</span>
         </a>
 
+        <!-- LOGIN E SENHA VISÍVEIS NO TOPO -->
+        <div id="auth-area-topo">
+          <form id="form-login-topo" class="auth-bar" onsubmit="fazerLoginTopo(event)">
+            <input id="top-login" class="auth-input" type="text" required placeholder="Login" autocomplete="username" />
+            <input id="top-senha" class="auth-input" type="password" required placeholder="Senha" autocomplete="current-password" />
+            <button type="submit" class="auth-btn">Entrar</button>
+            <span id="top-login-erro" class="auth-msg"></span>
+          </form>
+
+          <div id="sessao-logada-topo" class="auth-bar" style="display: none;">
+            <span style="font-size: 12px; color: #ffffff;">
+              Conta: <strong id="sessao-login-nome" style="color: var(--cyan);"></strong>
+            </span>
+            <span id="sessao-plano-badge" class="badge-clean"></span>
+            <button type="button" class="auth-btn-sair" onclick="sairContaTopo()">Sair</button>
+          </div>
+        </div>
+
         <nav class="nav-links" aria-label="Menu principal">
           <a class="nav-link" href="#inicio">Início</a>
           <a class="nav-link" href="#planos">Planos</a>
@@ -1845,6 +1139,16 @@
     </header>
 
     <main class="container">
+      <!-- RESUMO DO PLANO ATIVO DA CONTA LOGADA -->
+      <div id="plano-ativo-banner" class="plano-ativo-banner">
+        <div>
+          <strong style="color: #ffffff;">Plano Ativo na Conta &amp; Programa:</strong>
+          <span id="info-contrato-plano" style="color: var(--cyan); font-weight: 800; margin-left: 6px;"></span>
+          <span id="info-servidor-conta" style="color: var(--muted); margin-left: 10px;"></span>
+        </div>
+        <div id="info-validade-conta" style="font-size: 12.5px; color: #e2e8f0;"></div>
+      </div>
+
       <section class="hero" id="inicio">
         <div>
           <div class="status-pill">ScanP4jÉ v1.1.6 • Scanner de Cheater e Demo • Atualização Semanal</div>
@@ -1973,18 +1277,10 @@
               </ul>
             </div>
             <div class="plan-actions">
-              <button
-                type="button"
-                class="btn-pix-plan"
-                onclick="iniciarCompraPix('1_mes')"
-              >
-                Pagar com Pix — R$ 10
+              <button type="button" class="btn-pix-plan" onclick="iniciarCompraPix('1_mes')">
+                Pagar no Pix — R$ 10
               </button>
-              <button
-                type="button"
-                class="btn-wpp-plan"
-                onclick="abrirWhatsAppPlano('Plano Básico - 1 Mês (R$ 10,00)')"
-              >
+              <button type="button" class="btn-wpp-plan" onclick="abrirWhatsAppPlano('Plano Básico - 1 Mês (R$ 10,00)')">
                 Contratar no WhatsApp
               </button>
             </div>
@@ -2006,18 +1302,10 @@
               </ul>
             </div>
             <div class="plan-actions">
-              <button
-                type="button"
-                class="btn-pix-plan"
-                onclick="iniciarCompraPix('2_meses')"
-              >
-                Pagar com Pix — R$ 15
+              <button type="button" class="btn-pix-plan" onclick="iniciarCompraPix('2_meses')">
+                Pagar no Pix — R$ 15
               </button>
-              <button
-                type="button"
-                class="btn-wpp-plan"
-                onclick="abrirWhatsAppPlano('Plano Premium - 2 Meses (R$ 15,00)')"
-              >
+              <button type="button" class="btn-wpp-plan" onclick="abrirWhatsAppPlano('Plano Premium - 2 Meses (R$ 15,00)')">
                 Contratar no WhatsApp
               </button>
             </div>
@@ -2039,18 +1327,10 @@
               </ul>
             </div>
             <div class="plan-actions">
-              <button
-                type="button"
-                class="btn-pix-plan"
-                onclick="iniciarCompraPix('3_meses')"
-              >
-                Pagar com Pix — R$ 25
+              <button type="button" class="btn-pix-plan" onclick="iniciarCompraPix('3_meses')">
+                Pagar no Pix — R$ 25
               </button>
-              <button
-                type="button"
-                class="btn-wpp-plan"
-                onclick="abrirWhatsAppPlano('Plano Platinum - 3 Meses (R$ 25,00)')"
-              >
+              <button type="button" class="btn-wpp-plan" onclick="abrirWhatsAppPlano('Plano Platinum - 3 Meses (R$ 25,00)')">
                 Contratar no WhatsApp
               </button>
             </div>
@@ -2114,7 +1394,7 @@
       <section class="section" id="prints">
         <div class="section-head">
           <h2>Prints do Programa</h2>
-          <p>Telas reais do ScanP4jÉ v1.1.6 com foco aproximado na janela.</p>
+          <p>Telas reais do ScanP4jÉ v1.1.6 sem recorte forçado.</p>
         </div>
         <div class="gallery">
           <div class="shot">
@@ -2211,8 +1491,8 @@
           Pagamento aprovado! Preencha seus dados de acesso:
         </h4>
 
-        <label class="pix-label" for="cad-nome">Nome / Dono Responsável</label>
-        <input id="cad-nome" class="pix-input" type="text" required placeholder="Seu nome" />
+        <label class="pix-label" for="cad-nome">Dono Responsável</label>
+        <input id="cad-nome" class="pix-input" type="text" required placeholder="Nome do responsável" />
 
         <label class="pix-label" for="cad-login">Login</label>
         <input id="cad-login" class="pix-input" type="text" required placeholder="Seu login de acesso" />
@@ -2252,6 +1532,7 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
 
     const TABELA_BANIDOS = "scans_banidos";
+    const TABELA_ACESSOS = "acessos";
     const FONTE_SERVIDORES = "servidores_ativos";
     const COLUNA_SERVIDOR = "servidor";
 
@@ -2260,13 +1541,15 @@
     let paginaBanidosAtual = 1;
     let paginaScansAtual = 1;
 
+    let usuarioLogado = null;
     let pedidoPixAtual = null;
     let intervalCronometro = null;
     let intervalConsultaPix = null;
     let pagamentoAprovadoAtual = false;
 
     function abrirWhatsAppPlano(nomePlano) {
-      const texto = `Olá! Tenho interesse no ${nomePlano} do ScanP4jÉ v1.1.6 (promoção dos 20 primeiros clientes). Como faço o pagamento para ativar?`;
+      const extraConta = usuarioLogado ? ` (Conta: ${usuarioLogado.login})` : "";
+      const texto = `Olá! Tenho interesse no ${nomePlano}${extraConta} do ScanP4jÉ v1.1.6. Como faço para contratar?`;
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
       window.open(url, "_blank", "noopener");
     }
@@ -2277,6 +1560,78 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function atualizarInterfaceConta() {
+      const formLogin = document.getElementById("form-login-topo");
+      const sessaoBox = document.getElementById("sessao-logada-topo");
+      const banner = document.getElementById("plano-ativo-banner");
+
+      if (!usuarioLogado) {
+        if (formLogin) formLogin.style.display = "flex";
+        if (sessaoBox) sessaoBox.style.display = "none";
+        if (banner) banner.classList.remove("visivel");
+        return;
+      }
+
+      if (formLogin) formLogin.style.display = "none";
+      if (sessaoBox) sessaoBox.style.display = "flex";
+      if (banner) banner.classList.add("visivel");
+
+      document.getElementById("sessao-login-nome").textContent = usuarioLogado.login;
+
+      const estaAtivo = Boolean(usuarioLogado.ativo);
+      const badge = document.getElementById("sessao-plano-badge");
+      badge.textContent = estaAtivo ? "PLANO ATIVO" : "INATIVO";
+      badge.className = estaAtivo ? "badge-clean" : "badge-ban";
+
+      document.getElementById("info-contrato-plano").textContent =
+        usuarioLogado.contrato_plano || "Sem plano definido";
+      document.getElementById("info-servidor-conta").textContent =
+        usuarioLogado.servidor ? `• Servidor: ${usuarioLogado.servidor}` : "";
+      document.getElementById("info-validade-conta").textContent =
+        `Início: ${usuarioLogado.data_inicio || "-"} • Expira: ${usuarioLogado.data_expiracao || "-"}`;
+    }
+
+    async function fazerLoginTopo(event) {
+      event.preventDefault();
+      const loginInput = document.getElementById("top-login").value.trim();
+      const senhaInput = document.getElementById("top-senha").value;
+      const erroEl = document.getElementById("top-login-erro");
+      erroEl.textContent = "Entrando...";
+
+      try {
+        const url =
+          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}` +
+          `?login=eq.${encodeURIComponent(loginInput)}` +
+          `&senha=eq.${encodeURIComponent(senhaInput)}` +
+          `&select=login,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
+
+        const resp = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+
+        const linhas = await resp.json().catch(() => []);
+        if (!resp.ok || !Array.isArray(linhas) || linhas.length === 0) {
+          erroEl.textContent = "Login ou senha inválidos.";
+          return;
+        }
+
+        usuarioLogado = linhas[0];
+        erroEl.textContent = "";
+        atualizarInterfaceConta();
+      } catch (e) {
+        erroEl.textContent = "Erro ao consultar conta.";
+      }
+    }
+
+    function sairContaTopo() {
+      usuarioLogado = null;
+      document.getElementById("form-login-topo").reset();
+      atualizarInterfaceConta();
     }
 
     function alternarDetalheLinha(idLinha, botao) {
@@ -2662,6 +2017,16 @@
       const formCad = document.getElementById("pix-cadastro-form");
       if (pagArea) pagArea.style.display = "none";
       if (formCad) formCad.classList.add("visivel");
+
+      if (usuarioLogado) {
+        const cadNome = document.getElementById("cad-nome");
+        const cadLogin = document.getElementById("cad-login");
+        const cadServidor = document.getElementById("cad-servidor");
+        if (cadNome && !cadNome.value) cadNome.value = usuarioLogado.dono_responsavel || "";
+        if (cadLogin && !cadLogin.value) cadLogin.value = usuarioLogado.login || "";
+        if (cadServidor && !cadServidor.value) cadServidor.value = usuarioLogado.servidor || "";
+      }
+
       setStatusPix("Pagamento Pix aprovado! Preencha os campos abaixo para concluir seu cadastro.", "ok");
     }
 
@@ -2704,19 +2069,25 @@
             apikey: SUPABASE_PUBLISHABLE_KEY,
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
           },
-          body: JSON.stringify({ plano: codigoPlano })
+          body: JSON.stringify({
+            plano: codigoPlano,
+            login: usuarioLogado?.login || null
+          })
         });
 
-        const data = await resp.json();
+        const data = await resp.json().catch(() => ({}));
         if (!resp.ok || !data?.ok || !data?.pedido_id) {
-          setStatusPix(data?.erro || "Não foi possível gerar o Pix no momento.", "erro");
+          setStatusPix(
+            data?.erro || data?.message || `Falha ao gerar Pix (HTTP ${resp.status}).`,
+            "erro"
+          );
           return;
         }
 
         pedidoPixAtual = data;
         document.getElementById("pix-plano-nome").textContent = data.plano_nome || codigoPlano;
         document.getElementById("pix-plano-valor").textContent =
-          `R$ ${Number(data.valor || 0).toFixed(2).replace(".", ",")} (${data.dias_acesso} dias)`;
+          `R$ ${Number(data.valor || 0).toFixed(2).replace(".", ",")} (${data.dias_acesso || ""} dias)`;
 
         if (copiaEl) copiaEl.value = data.qr_code || "";
         if (data.qr_code_base64 && qrImg && qrWrap) {
@@ -2759,7 +2130,7 @@
           body: JSON.stringify({ pedido_id: pedidoPixAtual.pedido_id })
         });
 
-        const data = await resp.json();
+        const data = await resp.json().catch(() => ({}));
         if (!resp.ok || !data?.ok) {
           if (manual) setStatusPix(data?.erro || "Erro ao consultar pagamento.", "erro");
           return;
@@ -2816,7 +2187,7 @@
       const btnSubmit = document.getElementById("btn-concluir-cadastro");
 
       if (!donoResponsavel || !login || !senha || !servidor) {
-        setStatusPix("Preencha Nome / Dono Responsável, Login, Senha e Nome do Servidor.", "erro");
+        setStatusPix("Preencha Dono Responsável, Login, Senha e Nome do Servidor.", "erro");
         return;
       }
 
@@ -2856,6 +2227,7 @@
       }
     }
 
+    atualizarInterfaceConta();
     renderizarScansFeitos();
     sincronizarRegistrosSupabase();
     sincronizarServidoresAtivosSupabase();
