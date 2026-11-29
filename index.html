@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScanP4jÉ v1.1.6 — Scan CS 1.6, Scanner de Hacker, Demo e Histórico</title>
+  <title>ScanP4jÉ v1.1.6 — Banidos, Servidores, Scans Feitos e Demos CS 1.6</title>
   <meta
     name="description"
-    content="ScanP4jÉ v1.1.6 para Counter-Strike 1.6. Detecta aimbot/script, wallhack, opengl32, DLL suspeita, .asi/.ahk, injetor/macro e bunnyhop automático, analisa demos com abertura no CS 1.6 e exibe histórico de limpos e banidos."
+    content="ScanP4jÉ v1.1.6 para Counter-Strike 1.6. Consulte banidos por hacker, servidores verificados, scans feitos e análise de demos com abertura no CS 1.6."
   />
   <style>
     :root {
@@ -19,11 +19,12 @@
       --muted: #475569;
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --accent: #2563eb;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --ok: #15803d;
       --ok-bg: #f0fdf4;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
@@ -284,10 +285,21 @@
       display: inline-block;
     }
 
-    .badge-clean {
+    .badge-ok {
       background: var(--ok-bg);
       color: var(--ok);
       border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .badge-scan {
+      background: var(--info-bg);
+      color: var(--info);
+      border: 1px solid #bfdbfe;
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 700;
@@ -326,21 +338,22 @@
           <span class="tag blue">ATUALIZAÇÃO SEMANAL</span>
           <span class="tag">2026 • PRONTO PARA 2027</span>
         </div>
-        <h1>ScanP4jÉ — Scanner de Hacker, Demos e Histórico para CS 1.6</h1>
+        <h1>ScanP4jÉ — Scanner de Hacker, Demos, Banidos e Servidores CS 1.6</h1>
         <p>
-          Verifique o Counter-Strike 1.6 com foco em <strong>bot / aimbot / script</strong>,
+          Faça scan em Counter-Strike 1.6 para detectar <strong>bot / aimbot / script</strong>,
           <strong>speed hack</strong>, <strong>bunny hop automático</strong>, <strong>wallhack</strong>,
           <strong>opengl32</strong>, <strong>DLL suspeita</strong>, arquivos <strong>.asi / .ahk</strong> e
-          <strong>injetor / macro</strong>. Analise demos com abertura direta no CS 1.6, veja pontos
-          para averiguação e consulte nicks, banidos, limpos e sincronização.
+          <strong>injetor / macro</strong>. Leia demos, abra direto no CS 1.6, veja pontos para
+          averiguação e acompanhe banidos, servidores e scans feitos.
         </p>
         <div class="btn-row">
           <a class="btn-primary" href="https://github.com/wtkrodrigo/scanpaje-releases/releases" target="_blank" rel="noopener">
             Baixar ScanP4jÉ v1.1.6
           </a>
-          <a class="btn-secondary" href="#galeria">Ver Prints Reais</a>
-          <a class="btn-secondary" href="#nicks-banidos">Limpos e Banidos</a>
-          <a class="btn-secondary" href="#servidores">Servidores e Scans</a>
+          <a class="btn-secondary" href="#banidos">Banidos</a>
+          <a class="btn-secondary" href="#servidores">Servidores</a>
+          <a class="btn-secondary" href="#scans-feitos">Scans Feitos</a>
+          <a class="btn-secondary" href="#galeria">Prints</a>
         </div>
       </div>
 
@@ -349,7 +362,7 @@
           <span><strong>scanpaje.exe</strong> • v1.1.6</span>
           <span>CS 1.6</span>
         </div>
-        <img src="painel-principal.jpg" alt="Painel principal do ScanP4jÉ v1.1.6" />
+        <img src="Captura de Tela (747).png" alt="Painel principal do ScanP4jÉ v1.1.6" />
         <p class="front-caption">
           Acesso rápido a <strong>SCAN INICIAR</strong>, <strong>DEMO INICIAR</strong>, <strong>ENVIAR</strong>,
           <strong>BANIDOS / SCANS</strong> e <strong>ACESSOS</strong>.
@@ -383,7 +396,7 @@
           <h3>Leitura de Demo e Assistir no CS 1.6</h3>
           <p>
             Lê arquivos <code>.dem</code>, exibe informações de mapa, chunks/frames, hash SHA-256,
-            aponta padrões e trechos para averiguação e abre direto no CS 1.6.
+            aponta erros e trechos para averiguação e abre direto no CS 1.6.
           </p>
           <div class="pill-list">
             <span class="pill">Prompt de Demo</span>
@@ -393,143 +406,229 @@
         </div>
 
         <div class="card">
-          <h3>Histórico, Banidos e Cenário 2026–2027</h3>
+          <h3>Cenário 2026–2027 e Atualização Semanal</h3>
           <p>
-            Consulta de scans limpos e banidos por ID ou nick, sincronização remota, exportação HTML
-            e atualização semanal acompanhando os anti-cheats de 2026 e as próximas gerações de 2027.
+            Integrado ao acompanhamento de anti-cheats comuns de 2026 e preparado para os próximos
+            de 2027, com atualização semanal.
           </p>
           <div class="pill-list">
-            <span class="pill">Limpas e Banidos</span>
-            <span class="pill">Sincronização</span>
+            <span class="pill">Base 2026</span>
+            <span class="pill">Pronto p/ 2027</span>
             <span class="pill">Atualização Semanal</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 1. SOMENTE BANIDOS -->
+    <section class="section" id="banidos">
+      <div class="section-header">
+        <h2>Banidos</h2>
+        <p>Registro de quem foi flagrado e banido com hack pelo ScanP4jÉ.</p>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nick</th>
+              <th>Detecção / Motivo</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="lista-banidos-body">
+            <tr>
+              <td>#001</td>
+              <td>ExemploBanido01</td>
+              <td>Aimbot / Wallhack</td>
+              <td><span class="badge-ban">BANIDO</span></td>
+            </tr>
+            <tr>
+              <td>#002</td>
+              <td>ExemploBanido02</td>
+              <td>Speed Hack / Bunny Hop Auto</td>
+              <td><span class="badge-ban">BANIDO</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notice">
+          Pode ser preenchido manualmente ou sincronizado automaticamente via Supabase.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. SERVIDORES -->
+    <section class="section" id="servidores">
+      <div class="section-header">
+        <h2>Servidores</h2>
+        <p>Nomes dos servidores verificados e monitorados com scan.</p>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome do Servidor</th>
+              <th>Modo / Detalhes</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="lista-servidores-body">
+            <tr>
+              <td>Servidor CS 1.6 — Exemplo #01</td>
+              <td>Verificação de scan ativa</td>
+              <td><span class="badge-ok">VERIFICADO</span></td>
+            </tr>
+            <tr>
+              <td>Servidor CS 1.6 — Exemplo #02</td>
+              <td>Auditoria de partidas e demos</td>
+              <td><span class="badge-ok">ATIVO</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. SCANS FEITOS -->
+    <section class="section" id="scans-feitos">
+      <div class="section-header">
+        <h2>Scans Feitos</h2>
+        <p>Histórico de scans executados no ScanP4jÉ.</p>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>ID do Scan</th>
+              <th>Nick / Alvo</th>
+              <th>Tipo de Verificação</th>
+              <th>Data / Registro</th>
+            </tr>
+          </thead>
+          <tbody id="lista-scans-body">
+            <tr>
+              <td>#002</td>
+              <td>TT - p4JÃ©</td>
+              <td>Scan Completo + Demo</td>
+              <td><span class="badge-scan">SCAN REALIZADO</span></td>
+            </tr>
+            <tr>
+              <td>#001</td>
+              <td>TT - p4JÃ©</td>
+              <td>Scan Sincronizado</td>
+              <td><span class="badge-scan">SCAN REALIZADO</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="section" id="galeria">
       <div class="section-header">
         <h2>Prints do ScanP4jÉ v1.1.6</h2>
-        <p>Suba estas imagens na raiz do repositório <code>scanp4je-site</code> para exibir cada tela.</p>
+        <p>Capturas da interface, consulta, análise de demo e relatório do programa.</p>
       </div>
 
       <div class="gallery-grid">
         <div class="shot-card">
-          <img src="login-v116.jpg" alt="Tela de login do ScanP4jÉ v1.1.6" />
+          <img src="Captura de Tela (746).png" alt="Tela de login do ScanP4jÉ v1.1.6" />
           <div class="shot-body">
             <h3>Tela de Login</h3>
-            <p>Acesso por usuário e senha com identificação da versão e canal de suporte.</p>
+            <p>Acesso por usuário e senha com versão e canal de suporte.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="painel-principal.jpg" alt="Painel principal do ScanP4jÉ v1.1.6" />
+          <img src="Captura de Tela (747).png" alt="Painel principal do ScanP4jÉ v1.1.6" />
           <div class="shot-body">
             <h3>Painel Principal</h3>
-            <p>Botões de Scan, Demo, Envio, Banidos/Scans e gerenciamento de acessos.</p>
+            <p>Botões de Scan, Demo, Envio, Banidos/Scans e Acessos.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="consulta-scans.jpg" alt="Consulta de scans limpos e banidos" />
+          <img src="Captura de Tela (748).png" alt="Visão de consulta e telas do ScanP4jÉ" />
+          <div class="shot-body">
+            <h3>Painel e Consultas</h3>
+            <p>Acesso às ferramentas de verificação e conferência.</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <img src="Captura de Tela (749).png" alt="Consulta de scans e detalhes no ScanP4jÉ" />
           <div class="shot-body">
             <h3>Histórico de Scans</h3>
-            <p>Busca por ID/Nick, filtro de limpos e banidos, sincronização e detalhes do scan.</p>
+            <p>Consulta de scans, sincronização e detalhes registrados.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="relatorio-demo.jpg" alt="Relatório e prompt de demo no ScanP4jÉ" />
+          <img src="Captura de Tela (750).png" alt="Relatório e prompt de demo no ScanP4jÉ" />
           <div class="shot-body">
             <h3>Análise de Demo</h3>
-            <p>Leitura de demo, comandos no prompt, averiguação e abertura direta no CS 1.6.</p>
+            <p>Leitura de demo, averiguação e abertura direta no CS 1.6.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="relatorio-html.jpg" alt="Relatório HTML de consulta de scan" />
+          <img src="Captura de Tela (751).png" alt="Relatório HTML de consulta de scan" />
           <div class="shot-body">
             <h3>Relatório HTML</h3>
-            <p>Resumo completo com plataforma, pasta do CS, módulos e itens de verificação.</p>
+            <p>Resumo completo com módulos e itens verificados.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="nicks-banidos">
-      <div class="section-header">
-        <h2>Nicks, Quem Usou Hack, Banidos e Limpos</h2>
-        <p>Registro de consultas de nicks, quem foi flagrado/banido pelo scanner e quem consta limpo.</p>
-      </div>
-
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Nick</th>
-              <th>Detecção / Análise</th>
-              <th>Situação</th>
-              <th>Origem / Registro</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>TT - p4JÃ©</td>
-              <td>Nenhuma detecção (módulos e demo limpos)</td>
-              <td><span class="badge-clean">NÃO BANIDO / LIMPO</span></td>
-              <td>Scan #002 • Steam / Demo</td>
-            </tr>
-            <tr>
-              <td>ExemploBanido01</td>
-              <td>Aimbot / Wallhack / Macro</td>
-              <td><span class="badge-ban">BANIDO PELO SCANNER</span></td>
-              <td>Registrado no histórico de banidos</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="notice">
-          Edite esta tabela no GitHub sempre que quiser atualizar nicks verificados ou banidos.
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="servidores">
-      <div class="section-header">
-        <h2>Verificação de Scans e Servidores</h2>
-        <p>Acompanhamento de scans realizados e servidores vinculados às conferências.</p>
-      </div>
-
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Servidor / Ambiente</th>
-              <th>Tipo de Verificação</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Servidor CS 1.6 — Exemplo #01</td>
-              <td>Scan de Jogadores + Conferência de Demo</td>
-              <td><span class="badge-clean">MONITORADO</span></td>
-            </tr>
-            <tr>
-              <td>Servidor CS 1.6 — Exemplo #02</td>
-              <td>Auditoria de Nicks e Banidos</td>
-              <td><span class="badge-clean">ATIVO</span></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="notice">
-          Troque os nomes de exemplo pelos servidores reais que você audita com o ScanP4jÉ.
-        </p>
       </div>
     </section>
 
     <footer>
-      ScanP4jÉ v1.1.6 • Scanner de Hacker, Análise de Demo e Histórico para Counter-Strike 1.6
+      ScanP4jÉ v1.1.6 • Scanner de Hacker, Análise de Demo, Banidos e Servidores CS 1.6
     </footer>
   </div>
+
+  <script>
+    // Opcional: preencha SUPABASE_URL e SUPABASE_ANON_KEY para sincronizar banidos automaticamente.
+    // Use apenas a chave pública (anon) e libere apenas SELECT das colunas públicas na tabela.
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+    const TABELA_BANIDOS = "banidos";
+
+    async function sincronizarBanidosSupabase() {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=id,nick,motivo&order=id.desc&limit=50`,
+          {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (!res.ok) return;
+        const dados = await res.json();
+        if (!Array.isArray(dados) || dados.length === 0) return;
+
+        const tbody = document.getElementById("lista-banidos-body");
+        tbody.innerHTML = dados
+          .map(
+            (item) => `
+              <tr>
+                <td>#${item.id ?? "-"}</td>
+                <td>${item.nick ?? "-"}</td>
+                <td>${item.motivo ?? "Detecção de cheat"}</td>
+                <td><span class="badge-ban">BANIDO</span></td>
+              </tr>
+            `
+          )
+          .join("");
+      } catch (e) {
+        // Mantém a tabela padrão caso não haja conexão ou chave configurada
+      }
+    }
+
+    sincronizarBanidosSupabase();
+  </script>
 </body>
 </html>
