@@ -108,6 +108,7 @@
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
+      gap: 8px;
     }
 
     .btn-primary:hover { background: var(--primary-dark); }
@@ -143,12 +144,19 @@
       margin-bottom: 14px;
     }
 
+    .img-frame {
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      margin-bottom: 12px;
+    }
+
     .front-preview img {
       width: 100%;
-      border-radius: 10px;
       display: block;
-      margin-bottom: 12px;
-      border: 1px solid #334155;
+      transform: scale(1.22);
+      transform-origin: center center;
     }
 
     .front-caption {
@@ -215,7 +223,7 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
 
@@ -227,12 +235,19 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
 
+    .shot-thumb {
+      height: 175px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
     .shot-card img {
       width: 100%;
-      height: 170px;
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: #e2e8f0;
+      transform: scale(1.18);
+      transform-origin: center center;
     }
 
     .shot-body { padding: 14px 16px; }
@@ -347,7 +362,12 @@
           averiguação e acompanhe banidos, servidores e scans feitos.
         </p>
         <div class="btn-row">
-          <a class="btn-primary" href="https://github.com/wtkrodrigo/scanpaje-releases/releases" target="_blank" rel="noopener">
+          <a
+            class="btn-primary"
+            href="https://github.com/wtkrodrigo/scanpaje-releases/releases/latest"
+            target="_blank"
+            rel="noopener"
+          >
             Baixar ScanP4jÉ v1.1.6
           </a>
           <a class="btn-secondary" href="#banidos">Banidos</a>
@@ -360,12 +380,13 @@
       <div class="front-preview">
         <div class="front-preview-top">
           <span><strong>scanpaje.exe</strong> • v1.1.6</span>
-          <span>CS 1.6</span>
+          <span>Início / Login</span>
         </div>
-        <img src="Captura de Tela (747).png" alt="Painel principal do ScanP4jÉ v1.1.6" />
+        <div class="img-frame">
+          <img src="login.png" alt="Tela inicial e de login do ScanP4jÉ v1.1.6" />
+        </div>
         <p class="front-caption">
-          Acesso rápido a <strong>SCAN INICIAR</strong>, <strong>DEMO INICIAR</strong>, <strong>ENVIAR</strong>,
-          <strong>BANIDOS / SCANS</strong> e <strong>ACESSOS</strong>.
+          Tela inicial do <strong>ScanP4jÉ v1.1.6</strong> com login, versão e acesso rápido ao sistema.
         </p>
       </div>
     </header>
@@ -420,7 +441,6 @@
       </div>
     </section>
 
-    <!-- 1. SOMENTE BANIDOS -->
     <section class="section" id="banidos">
       <div class="section-header">
         <h2>Banidos</h2>
@@ -458,7 +478,6 @@
       </div>
     </section>
 
-    <!-- 2. SERVIDORES -->
     <section class="section" id="servidores">
       <div class="section-header">
         <h2>Servidores</h2>
@@ -490,7 +509,6 @@
       </div>
     </section>
 
-    <!-- 3. SCANS FEITOS -->
     <section class="section" id="scans-feitos">
       <div class="section-header">
         <h2>Scans Feitos</h2>
@@ -528,55 +546,57 @@
     <section class="section" id="galeria">
       <div class="section-header">
         <h2>Prints do ScanP4jÉ v1.1.6</h2>
-        <p>Capturas da interface, consulta, análise de demo e relatório do programa.</p>
+        <p>Capturas da tela inicial, aba de scan/demo, scans feitos e relatórios.</p>
       </div>
 
       <div class="gallery-grid">
         <div class="shot-card">
-          <img src="Captura de Tela (746).png" alt="Tela de login do ScanP4jÉ v1.1.6" />
+          <div class="shot-thumb">
+            <img src="login.png" alt="Tela inicial e login do ScanP4jÉ v1.1.6" />
+          </div>
           <div class="shot-body">
-            <h3>Tela de Login</h3>
-            <p>Acesso por usuário e senha com versão e canal de suporte.</p>
+            <h3>Início e Login</h3>
+            <p>Acesso inicial com versão v1.1.6 e suporte.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="Captura de Tela (747).png" alt="Painel principal do ScanP4jÉ v1.1.6" />
+          <div class="shot-thumb">
+            <img src="abascan-demo.png" alt="Aba de scan e demo no ScanP4jÉ" />
+          </div>
           <div class="shot-body">
-            <h3>Painel Principal</h3>
-            <p>Botões de Scan, Demo, Envio, Banidos/Scans e Acessos.</p>
+            <h3>Aba Scan e Demo</h3>
+            <p>Acesso às funções de scan e leitura de demo.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="Captura de Tela (748).png" alt="Visão de consulta e telas do ScanP4jÉ" />
+          <div class="shot-thumb">
+            <img src="Scan-Feitos.png" alt="Scans feitos e histórico no ScanP4jÉ" />
+          </div>
           <div class="shot-body">
-            <h3>Painel e Consultas</h3>
-            <p>Acesso às ferramentas de verificação e conferência.</p>
+            <h3>Scans Feitos</h3>
+            <p>Registro e consulta de scans realizados.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="Captura de Tela (749).png" alt="Consulta de scans e detalhes no ScanP4jÉ" />
+          <div class="shot-thumb">
+            <img src="relatorio-demo.png" alt="Relatório de demo no ScanP4jÉ" />
+          </div>
           <div class="shot-body">
-            <h3>Histórico de Scans</h3>
-            <p>Consulta de scans, sincronização e detalhes registrados.</p>
+            <h3>Relatório de Demo</h3>
+            <p>Análise de demo, averiguação e abertura no CS 1.6.</p>
           </div>
         </div>
 
         <div class="shot-card">
-          <img src="Captura de Tela (750).png" alt="Relatório e prompt de demo no ScanP4jÉ" />
-          <div class="shot-body">
-            <h3>Análise de Demo</h3>
-            <p>Leitura de demo, averiguação e abertura direta no CS 1.6.</p>
+          <div class="shot-thumb">
+            <img src="relatorio-scan-html.png" alt="Relatório HTML de scan no navegador" />
           </div>
-        </div>
-
-        <div class="shot-card">
-          <img src="Captura de Tela (751).png" alt="Relatório HTML de consulta de scan" />
           <div class="shot-body">
             <h3>Relatório HTML</h3>
-            <p>Resumo completo com módulos e itens verificados.</p>
+            <p>Resumo detalhado do scan e itens verificados.</p>
           </div>
         </div>
       </div>
@@ -588,8 +608,6 @@
   </div>
 
   <script>
-    // Opcional: preencha SUPABASE_URL e SUPABASE_ANON_KEY para sincronizar banidos automaticamente.
-    // Use apenas a chave pública (anon) e libere apenas SELECT das colunas públicas na tabela.
     const SUPABASE_URL = "";
     const SUPABASE_ANON_KEY = "";
     const TABELA_BANIDOS = "banidos";
@@ -623,9 +641,7 @@
             `
           )
           .join("");
-      } catch (e) {
-        // Mantém a tabela padrão caso não haja conexão ou chave configurada
-      }
+      } catch (e) {}
     }
 
     sincronizarBanidosSupabase();
