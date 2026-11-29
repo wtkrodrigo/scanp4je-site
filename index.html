@@ -14,7 +14,7 @@
       --bg-card: rgba(7, 15, 33, 0.88);
       --bg-soft: rgba(14, 28, 58, 0.78);
       --border: rgba(56, 189, 248, 0.24);
-      --border-strong: rgba(59, 130, 246, 0.55);
+      --border-strong: rgba(59, 130, 246, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
       --blue: #2563eb;
@@ -37,10 +37,10 @@
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.26), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.24), transparent 55%),
         radial-gradient(circle at 85% 18%, rgba(251, 146, 60, 0.10), transparent 45%),
-        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       line-height: 1.6;
@@ -61,7 +61,7 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(14px);
-      background: rgba(3, 7, 18, 0.86);
+      background: rgba(3, 7, 18, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
@@ -135,98 +135,63 @@
       box-shadow: 0 0 26px rgba(56, 189, 248, 0.65);
     }
 
-    /* ENTRADA COM LOBIN.AVIF AO FUNDO + ANIMAÇÃO DE FOGO/BRILHO */
+    /* ENTRADA ABERTA COM LOBIN.AVIF INTEIRO AO FUNDO (SEM CONTORNO EM VOLTA E ESPELHADO P/ ESQUERDA) */
     .hero-stage {
       position: relative;
-      margin-top: 24px;
-      border-radius: 22px;
+      margin-top: 18px;
+      min-height: 430px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: #02050c;
-      box-shadow: 0 18px 45px rgba(2, 6, 23, 0.8);
+      background: transparent;
     }
 
     .hero-wolf-bg {
       position: absolute;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
 
     .hero-wolf-bg img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center center;
       display: block;
-      opacity: 0.52;
-      filter: saturate(1.22) contrast(1.08);
-      animation: wolfFlameDrift 6s ease-in-out infinite alternate;
+      opacity: 0.56;
+      filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 24px rgba(56, 189, 248, 0.25));
+      animation: wolfFullPulse 5s ease-in-out infinite alternate;
     }
 
-    @keyframes wolfFlameDrift {
+    @keyframes wolfFullPulse {
       0% {
-        transform: scale(1.02) translate(0px, 0px);
-        filter: saturate(1.15) contrast(1.05) brightness(0.96);
-      }
-      50% {
-        transform: scale(1.06) translate(-6px, -4px);
-        filter: saturate(1.32) contrast(1.12) brightness(1.06);
+        transform: scaleX(-1) scale(0.98);
+        filter: saturate(1.18) contrast(1.06) brightness(0.96);
       }
       100% {
-        transform: scale(1.04) translate(4px, -2px);
-        filter: saturate(1.25) contrast(1.1) brightness(1.02);
+        transform: scaleX(-1) scale(1.03);
+        filter: saturate(1.32) contrast(1.12) brightness(1.06);
       }
     }
 
-    .hero-tech-fire-overlay {
+    /* Degradê suave nas bordas para o lobo se fundir ao fundo do site sem contorno duro */
+    .hero-blend-mask {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 75% 48%, rgba(251, 146, 60, 0.20), transparent 45%),
-        radial-gradient(circle at 68% 45%, rgba(34, 211, 238, 0.14), transparent 45%),
-        linear-gradient(90deg, rgba(2, 6, 15, 0.92) 0%, rgba(3, 9, 22, 0.66) 52%, rgba(2, 6, 15, 0.55) 100%),
-        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-    }
-
-    .fire-glow-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 85px;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        0deg,
-        rgba(239, 68, 68, 0.26) 0%,
-        rgba(251, 146, 60, 0.14) 45%,
-        transparent 100%
-      );
-      animation: flameFlicker 1.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes flameFlicker {
-      0% {
-        opacity: 0.72;
-        transform: scaleY(0.95);
-        transform-origin: bottom;
-      }
-      100% {
-        opacity: 1;
-        transform: scaleY(1.08);
-        transform-origin: bottom;
-      }
+        radial-gradient(ellipse at center, transparent 42%, var(--bg-void) 96%),
+        linear-gradient(180deg, var(--bg-void) 0%, transparent 18%, transparent 82%, var(--bg-void) 100%),
+        linear-gradient(90deg, rgba(3, 7, 18, 0.52) 0%, rgba(3, 7, 18, 0.22) 50%, rgba(3, 7, 18, 0.58) 100%);
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 46px 36px;
+      padding: 36px 12px;
       display: grid;
       grid-template-columns: 1.2fr 0.85fr;
       gap: 28px;
@@ -242,20 +207,20 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--cyan);
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(7, 15, 33, 0.75);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-content h1 {
-      font-size: clamp(30px, 4.4vw, 45px);
+      font-size: clamp(30px, 4.4vw, 44px);
       line-height: 1.12;
       font-weight: 900;
       margin-bottom: 14px;
       color: #ffffff;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
     }
 
     .hero-content h1 span {
@@ -266,10 +231,11 @@
     }
 
     .hero-content p {
-      color: #e2e8f0;
+      color: #f1f5f9;
       font-size: 15px;
       margin-bottom: 22px;
-      max-width: 620px;
+      max-width: 610px;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
     }
 
     .cta-row {
@@ -298,7 +264,7 @@
     }
 
     .btn-ghost {
-      background: rgba(7, 15, 33, 0.82);
+      background: rgba(7, 15, 33, 0.85);
       color: #f8fafc;
       font-weight: 700;
       font-size: 13px;
@@ -313,61 +279,44 @@
       color: var(--cyan);
     }
 
-    /* DESTAQUE DO LOBIN.AVIF */
-    .wolf-fire-card {
-      background: rgba(4, 9, 20, 0.86);
-      border: 1px solid rgba(251, 146, 60, 0.55);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow:
-        0 0 26px rgba(239, 68, 68, 0.26),
-        0 0 32px rgba(37, 99, 235, 0.32);
-      animation: fireBorderPulse 2.4s ease-in-out infinite alternate;
+    /* CAIXINHA DO PROGRAMA (LOGIN.PNG) */
+    .program-box {
+      background: rgba(5, 11, 24, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.8);
     }
 
-    @keyframes fireBorderPulse {
-      0% {
-        box-shadow: 0 0 18px rgba(239, 68, 68, 0.22), 0 0 24px rgba(37, 99, 235, 0.28);
-      }
-      100% {
-        box-shadow: 0 0 32px rgba(251, 146, 60, 0.45), 0 0 36px rgba(56, 189, 248, 0.42);
-      }
-    }
-
-    .wolf-fire-top {
+    .program-box-top {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--fire-core);
+      color: var(--cyan);
       font-weight: 800;
       margin-bottom: 10px;
     }
 
-    .wolf-fire-frame {
-      border-radius: 12px;
+    .program-box-img {
+      border-radius: 10px;
       overflow: hidden;
       aspect-ratio: 16 / 10;
-      border: 1px solid rgba(251, 146, 60, 0.4);
-      background: #02050c;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: #020617;
     }
 
-    .wolf-fire-frame img {
+    .program-box-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
       display: block;
-      animation: cardWolfBreath 4.5s ease-in-out infinite alternate;
+      transform: scale(1.38);
+      transform-origin: center center;
     }
 
-    @keyframes cardWolfBreath {
-      0% { transform: scale(1.0); }
-      100% { transform: scale(1.06); }
-    }
-
-    .wolf-fire-caption {
+    .program-box-caption {
       margin-top: 10px;
       font-size: 12px;
       color: var(--muted);
@@ -390,7 +339,7 @@
 
     .section-head p {
       font-size: 14px;
-      color: #94a3b8;
+      color: var(--muted);
     }
 
     .panel-box {
@@ -425,7 +374,7 @@
 
     .empty-row {
       text-align: center;
-      color: #94a3b8;
+      color: var(--muted);
       padding: 20px 14px;
       font-size: 13px;
     }
@@ -497,6 +446,48 @@
       color: #cbd5e1;
     }
 
+    /* BANNER CLÁSSICO CS 1.6 */
+    .cs16-banner {
+      background: linear-gradient(120deg, rgba(10, 22, 48, 0.94), rgba(18, 13, 28, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cs16-art {
+      width: 190px;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cs16-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cs16-banner h3 {
+      font-size: 17px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .cs16-banner p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .cards-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -517,7 +508,7 @@
     }
 
     .tech-card p {
-      color: #94a3b8;
+      color: var(--muted);
       font-size: 13px;
     }
 
@@ -545,7 +536,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.25);
+      transform: scale(1.32);
       transform-origin: center center;
     }
 
@@ -561,7 +552,7 @@
 
     .shot-txt p {
       font-size: 12px;
-      color: #94a3b8;
+      color: var(--muted);
     }
 
     footer {
@@ -570,13 +561,20 @@
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 13px;
-      color: #94a3b8;
+      color: var(--muted);
     }
 
     @media (max-width: 880px) {
       .hero-content {
         grid-template-columns: 1fr;
-        padding: 28px 20px;
+        padding: 28px 8px;
+      }
+      .cs16-banner {
+        grid-template-columns: 1fr;
+      }
+      .cs16-art {
+        width: 100%;
+        height: 130px;
       }
     }
   </style>
@@ -608,12 +606,12 @@
   </header>
 
   <main class="container">
+    <!-- ENTRADA COM LOBO INTEIRO ESPELHADO AO FUNDO E LOGIN.PNG NA CAIXINHA -->
     <section class="hero-stage" id="inicio">
       <div class="hero-wolf-bg" aria-hidden="true">
         <img src="lobin.avif" alt="" />
       </div>
-      <div class="hero-tech-fire-overlay" aria-hidden="true"></div>
-      <div class="fire-glow-bar" aria-hidden="true"></div>
+      <div class="hero-blend-mask" aria-hidden="true"></div>
 
       <div class="hero-content">
         <div>
@@ -643,16 +641,16 @@
           </div>
         </div>
 
-        <div class="wolf-fire-card">
-          <div class="wolf-fire-top">
-            <span>scanpaje.exe // scanner</span>
-            <span>cs 1.6</span>
+        <div class="program-box">
+          <div class="program-box-top">
+            <span>scanpaje.exe // login</span>
+            <span>v1.1.6</span>
           </div>
-          <div class="wolf-fire-frame">
-            <img src="lobin.avif" alt="Lobo em chamas azul e fogo do ScanP4jÉ" />
+          <div class="program-box-img">
+            <img src="login.png" alt="Tela de login do programa ScanP4jÉ v1.1.6" />
           </div>
-          <p class="wolf-fire-caption">
-            Scanner de cheater, análise de demo, banidos, servidores ativos e histórico.
+          <p class="program-box-caption">
+            Tela de início e login do ScanP4jÉ v1.1.6.
           </p>
         </div>
       </div>
@@ -765,12 +763,48 @@
       </div>
     </section>
 
-    <!-- RECURSOS DE SCANNER E DEMO -->
+    <!-- RECURSOS DE SCANNER E DEMO + VISUAL CLÁSSICO CS 1.6 -->
     <section class="section" id="recursos">
       <div class="section-head">
         <h2>Scanner de Cheater e Análise de Demo</h2>
         <p>Atualização semanal acompanhando o cenário de 2026 e preparado para 2027.</p>
       </div>
+
+      <div class="cs16-banner">
+        <div class="cs16-art" aria-hidden="true">
+          <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b1d3a" />
+                <stop offset="100%" stop-color="#1f1424" />
+              </linearGradient>
+            </defs>
+            <rect width="240" height="140" fill="url(#csBg)" />
+            <circle cx="175" cy="42" r="34" fill="rgba(251,146,60,0.16)" />
+            <circle cx="65" cy="95" r="42" fill="rgba(34,211,238,0.14)" />
+            <!-- Silhueta tática clássica (soldado/CT armado) -->
+            <circle cx="88" cy="40" r="13" fill="#38bdf8" opacity="0.9" />
+            <path d="M62 37 Q88 20 114 37 L110 43 Q88 31 66 43 Z" fill="#1d4ed8" />
+            <path d="M66 58 Q88 52 110 58 L116 116 L60 116 Z" fill="#1e3a8a" />
+            <!-- Rifle/arma tática -->
+            <rect x="92" y="70" width="76" height="8" rx="2" fill="#e2e8f0" />
+            <rect x="108" y="78" width="12" height="16" rx="2" fill="#94a3b8" />
+            <rect x="156" y="68" width="18" height="5" fill="#fb923c" />
+            <text x="128" y="128" fill="#cbd5e1" font-size="11" font-weight="800" letter-spacing="2">
+              COUNTER-STRIKE 1.6
+            </text>
+          </svg>
+        </div>
+        <div>
+          <h3>Foco Total em Counter-Strike 1.6</h3>
+          <p>
+            Feito para auditoria rápida de jogadores suspeitos em partidas e campeonatos de CS 1.6:
+            varredura de arquivos e processos suspeitos, inspeção de demos <code>.dem</code> com trechos
+            de averiguação e abertura direta no jogo.
+          </p>
+        </div>
+      </div>
+
       <div class="cards-3">
         <div class="tech-card">
           <h3>Scanner para Pegar Cheater e Hack</h3>
