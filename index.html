@@ -28,6 +28,8 @@
       --ok-bg: rgba(2, 132, 199, 0.2);
       --scan-badge: #60a5fa;
       --scan-bg: rgba(37, 99, 235, 0.24);
+      --clean-badge: #34d399;
+      --clean-bg: rgba(16, 185, 129, 0.18);
       --wpp: #22c55e;
       --wpp-dark: #16a34a;
     }
@@ -54,32 +56,30 @@
       z-index: 0;
       pointer-events: none;
       background-color: var(--bg-void);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
     }
 
     .site-wolf-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      object-fit: cover;
       object-position: center center;
       display: block;
-      opacity: 0.46;
-      filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
-      -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 45%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
-      mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 45%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
+      opacity: 0.44;
+      filter: saturate(1.25) contrast(1.08);
+      -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+      mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 55%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
       animation: siteWolfAnim 6s ease-in-out infinite alternate;
     }
 
     @keyframes siteWolfAnim {
       0% {
-        transform: scaleX(-1) scale(0.96);
+        transform: scaleX(-1) scale(1);
         filter: saturate(1.18) contrast(1.06) brightness(0.95);
       }
       100% {
-        transform: scaleX(-1) scale(1.02);
+        transform: scaleX(-1) scale(1.04);
         filter: saturate(1.34) contrast(1.12) brightness(1.06);
       }
     }
@@ -480,6 +480,65 @@
       display: inline-block;
     }
 
+    .badge-clean {
+      background: var(--clean-bg);
+      color: var(--clean-badge);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pagination-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .page-btn.ativa {
+      background: linear-gradient(135deg, var(--blue), var(--blue-bright));
+      color: #ffffff;
+      border-color: rgba(96, 165, 250, 0.7);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .promo-banner {
       display: inline-block;
       margin-top: 6px;
@@ -641,7 +700,18 @@
       background: rgba(15, 23, 42, 0.92);
       border-radius: 8px;
       font-size: 13px;
-      color: #cbd5e1;
+      color: #e2e8f0;
+    }
+
+    .detalhe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 16px;
+      margin-top: 8px;
+    }
+
+    .detalhe-item strong {
+      color: var(--cyan);
     }
 
     .cards-3 {
@@ -851,10 +921,11 @@
         </div>
       </section>
 
+      <!-- BANIDOS -->
       <section class="section" id="banidos">
         <div class="section-head">
           <h2>Banidos</h2>
-          <p>Atualizado automaticamente quando o scanner flagra alguém com cheater/hack no Supabase.</p>
+          <p>Apenas detecções de cheater, hack ou suspeita (scans limpos são filtrados automaticamente). 10 por página.</p>
         </div>
         <div class="panel-box">
           <table>
@@ -864,17 +935,20 @@
                 <th>Nick</th>
                 <th>Detecção / Motivo</th>
                 <th>Status</th>
+                <th>Detalhes</th>
               </tr>
             </thead>
             <tbody id="lista-banidos-body">
               <tr>
-                <td class="empty-row" colspan="4">Nenhum banimento sincronizado no momento.</td>
+                <td class="empty-row" colspan="5">Nenhuma detecção de cheater/hack registrada no momento.</td>
               </tr>
             </tbody>
           </table>
+          <div class="pagination-bar" id="paginacao-banidos"></div>
         </div>
       </section>
 
+      <!-- SERVIDORES ATIVOS -->
       <section class="section" id="servidores">
         <div class="section-head">
           <h2>Servidores ativos em nosso site</h2>
@@ -897,6 +971,7 @@
         </div>
       </section>
 
+      <!-- PLANOS -->
       <section class="section" id="planos">
         <div class="section-head">
           <h2>Planos</h2>
@@ -979,10 +1054,11 @@
         </div>
       </section>
 
+      <!-- SCANS FEITOS -->
       <section class="section" id="scans-feitos">
         <div class="section-head">
           <h2>Scans Feitos</h2>
-          <p>Histórico de scans realizados com botão para exibir os detalhes ali mesmo no site.</p>
+          <p>Últimos scans realizados com paginação automática (10 por página) e detalhes completos de cada scan.</p>
         </div>
         <div class="panel-box">
           <table>
@@ -994,49 +1070,13 @@
                 <th>Detalhes</th>
               </tr>
             </thead>
-            <tbody id="lista-scans-body">
-              <tr>
-                <td>Scan #002</td>
-                <td>TT - p4JÉ</td>
-                <td><span class="badge-scan">SCAN REALIZADO</span></td>
-                <td>
-                  <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-2', this)">
-                    Exibir detalhes
-                  </button>
-                </td>
-              </tr>
-              <tr class="detalhe-linha" id="det-2">
-                <td colspan="4">
-                  <div class="detalhe-card">
-                    <strong>Detalhes do Scan #002:</strong> Alvo <code>TT - p4JÉ</code> • Scanner de cheater,
-                    módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6.
-                  </div>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Scan #001</td>
-                <td>TT - p4JÉ</td>
-                <td><span class="badge-scan">SCAN REALIZADO</span></td>
-                <td>
-                  <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-1', this)">
-                    Exibir detalhes
-                  </button>
-                </td>
-              </tr>
-              <tr class="detalhe-linha" id="det-1">
-                <td colspan="4">
-                  <div class="detalhe-card">
-                    <strong>Detalhes do Scan #001:</strong> Alvo <code>TT - p4JÉ</code> • Scan sincronizado com
-                    registro salvo.
-                  </div>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="lista-scans-body"></tbody>
           </table>
+          <div class="pagination-bar" id="paginacao-scans"></div>
         </div>
       </section>
 
+      <!-- RECURSOS -->
       <section class="section" id="recursos">
         <div class="section-head">
           <h2>Scanner de Cheater e Análise de Demo</h2>
@@ -1066,6 +1106,7 @@
         </div>
       </section>
 
+      <!-- PRINTS -->
       <section class="section" id="prints">
         <div class="section-head">
           <h2>Prints do Programa</h2>
@@ -1141,27 +1182,26 @@
   </a>
 
   <script>
-    function alternarDetalhe(idLinha, botao) {
-      const linha = document.getElementById(idLinha);
-      if (!linha) return;
-      const aberta = linha.classList.toggle("aberta");
-      botao.textContent = aberta ? "Ocultar detalhes" : "Exibir detalhes";
-    }
+    const ITENS_POR_PAGINA = 10;
 
     const WHATSAPP_NUMERO = "5513996261907";
-
-    function abrirWhatsAppPlano(nomePlano) {
-      const texto = `Olá! Tenho interesse no ${nomePlano} do ScanP4jÉ v1.1.6 (promoção dos 20 primeiros clientes). Como faço o pagamento para ativar?`;
-      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
-      window.open(url, "_blank", "noopener");
-    }
-
     const SUPABASE_URL = "https://zigschgnvfcqkozstdmi.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
 
     const TABELA_BANIDOS = "scans_banidos";
     const FONTE_SERVIDORES = "servidores_ativos";
     const COLUNA_SERVIDOR = "servidor";
+
+    let todosBanidosDetectados = [];
+    let todosScansFeitos = [];
+    let paginaBanidosAtual = 1;
+    let paginaScansAtual = 1;
+
+    function abrirWhatsAppPlano(nomePlano) {
+      const texto = `Olá! Tenho interesse no ${nomePlano} do ScanP4jÉ v1.1.6 (promoção dos 20 primeiros clientes). Como faço o pagamento para ativar?`;
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
+    }
 
     function escaparHtml(texto) {
       return String(texto ?? "")
@@ -1171,10 +1211,270 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function sincronizarBanidosSupabase() {
+    function alternarDetalheLinha(idLinha, botao) {
+      const linha = document.getElementById(idLinha);
+      if (!linha) return;
+      const aberta = linha.classList.toggle("aberta");
+      botao.textContent = aberta ? "Ocultar detalhes" : "Exibir detalhes";
+    }
+
+    function extrairDeteccao(item) {
+      const candidatos = [
+        item.motivo,
+        item.deteccao,
+        item.deteccoes,
+        item.cheat,
+        item.hack,
+        item.suspeita,
+        item.diagnostico
+      ];
+      for (const val of candidatos) {
+        if (val && String(val).trim() !== "") {
+          return String(val).trim();
+        }
+      }
+      return "";
+    }
+
+    function ehScanLimpo(item) {
+      const textoCombinado = [
+        item.status,
+        item.resultado,
+        item.situacao,
+        item.estado,
+        item.motivo,
+        item.deteccao,
+        item.deteccoes,
+        item.banido,
+        item.flagrado
+      ]
+        .filter((v) => v !== null && v !== undefined)
+        .join(" ")
+        .toLowerCase();
+
+      if (typeof item.banido === "boolean" && item.banido === false) return true;
+      if (typeof item.flagrado === "boolean" && item.flagrado === false) return true;
+
+      return /\b(limpo|clean|legit|sem\s*(cheat|hack|detec|suspeit)|nenhuma\s*detec|ok|seguro|liberado)\b/i.test(
+        textoCombinado
+      );
+    }
+
+    function formatarCamposExtras(item, chavesIgnoradas = []) {
+      const ignorar = new Set(["id", "nick", "jogador", "alvo", "motivo", "deteccao", "status", "resultado", ...chavesIgnoradas]);
+      const partes = [];
+      for (const [chave, valor] of Object.entries(item || {})) {
+        if (ignorar.has(chave)) continue;
+        if (valor === null || valor === undefined || String(valor).trim() === "") continue;
+        partes.push(
+          `<div class="detalhe-item"><strong>${escaparHtml(chave)}:</strong> ${escaparHtml(
+            typeof valor === "object" ? JSON.stringify(valor) : valor
+          )}</div>`
+        );
+      }
+      return partes.join("");
+    }
+
+    function renderizarPaginacao(containerId, totalItens, paginaAtual, aoMudarPagina) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const totalPaginas = Math.max(1, Math.ceil(totalItens / ITENS_POR_PAGINA));
+      if (totalItens === 0) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA + 1;
+      const fim = Math.min(totalItens, paginaAtual * ITENS_POR_PAGINA);
+
+      let botoesPaginas = "";
+      const janela = 2;
+      const startPage = Math.max(1, paginaAtual - janela);
+      const endPage = Math.min(totalPaginas, paginaAtual + janela);
+
+      for (let p = startPage; p <= endPage; p++) {
+        botoesPaginas += `
+          <button
+            type="button"
+            class="page-btn ${p === paginaAtual ? "ativa" : ""}"
+            data-page="${p}"
+          >
+            ${p}
+          </button>
+        `;
+      }
+
+      container.innerHTML = `
+        <span>Exibindo <strong>${inicio}–${fim}</strong> de <strong>${totalItens}</strong> • Página <strong>${paginaAtual}</strong> de <strong>${totalPaginas}</strong></span>
+        <div class="pagination-controls">
+          <button type="button" class="page-btn" data-page="${paginaAtual - 1}" ${paginaAtual <= 1 ? "disabled" : ""}>
+            ◀ Anterior
+          </button>
+          ${botoesPaginas}
+          <button type="button" class="page-btn" data-page="${paginaAtual + 1}" ${paginaAtual >= totalPaginas ? "disabled" : ""}>
+            Próxima ▶
+          </button>
+        </div>
+      `;
+
+      container.querySelectorAll("button[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const novaPag = Number(btn.getAttribute("data-page"));
+          if (novaPag >= 1 && novaPag <= totalPaginas && novaPag !== paginaAtual) {
+            aoMudarPagina(novaPag);
+          }
+        });
+      });
+    }
+
+    function renderizarBanidos() {
+      const tbody = document.getElementById("lista-banidos-body");
+      if (!tbody) return;
+
+      if (!todosBanidosDetectados.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td class="empty-row" colspan="5">Nenhuma detecção de cheater/hack registrada no momento.</td>
+          </tr>
+        `;
+        renderizarPaginacao("paginacao-banidos", 0, 1, () => {});
+        return;
+      }
+
+      const totalPaginas = Math.ceil(todosBanidosDetectados.length / ITENS_POR_PAGINA);
+      if (paginaBanidosAtual > totalPaginas) paginaBanidosAtual = totalPaginas;
+
+      const inicioIdx = (paginaBanidosAtual - 1) * ITENS_POR_PAGINA;
+      const paginaItens = todosBanidosDetectados.slice(inicioIdx, inicioIdx + ITENS_POR_PAGINA);
+
+      tbody.innerHTML = paginaItens
+        .map((item, idx) => {
+          const idDet = `det-ban-${paginaBanidosAtual}-${idx}`;
+          const nick = item.nick ?? item.jogador ?? item.alvo ?? "-";
+          const deteccao = extrairDeteccao(item) || "Cheater / Hack detectado";
+          const extrasHtml = formatarCamposExtras(item);
+
+          return `
+            <tr>
+              <td>#${escaparHtml(item.id ?? inicioIdx + idx + 1)}</td>
+              <td><strong>${escaparHtml(nick)}</strong></td>
+              <td>${escaparHtml(deteccao)}</td>
+              <td><span class="badge-ban">BANIDO</span></td>
+              <td>
+                <button class="btn-detalhe" type="button" onclick="alternarDetalheLinha('${idDet}', this)">
+                  Exibir detalhes
+                </button>
+              </td>
+            </tr>
+            <tr class="detalhe-linha" id="${idDet}">
+              <td colspan="5">
+                <div class="detalhe-card">
+                  <div><strong>Detecção / Motivo do Banimento:</strong> ${escaparHtml(deteccao)}</div>
+                  <div class="detalhe-grid">
+                    <div class="detalhe-item"><strong>ID:</strong> #${escaparHtml(item.id ?? "-")}</div>
+                    <div class="detalhe-item"><strong>Nick / Jogador:</strong> ${escaparHtml(nick)}</div>
+                    ${extrasHtml}
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      renderizarPaginacao(
+        "paginacao-banidos",
+        todosBanidosDetectados.length,
+        paginaBanidosAtual,
+        (novaPag) => {
+          paginaBanidosAtual = novaPag;
+          renderizarBanidos();
+        }
+      );
+    }
+
+    function obterScansPadraoFallback() {
+      return [
+        {
+          id: "002",
+          alvo: "TT - p4JÉ",
+          status_scan: "SCAN REALIZADO",
+          deteccao: "Verificação de módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6."
+        },
+        {
+          id: "001",
+          alvo: "TT - p4JÉ",
+          status_scan: "SCAN REALIZADO",
+          deteccao: "Scan sincronizado com registro salvo no ScanP4jÉ v1.1.6."
+        }
+      ];
+    }
+
+    function renderizarScansFeitos() {
+      const tbody = document.getElementById("lista-scans-body");
+      if (!tbody) return;
+
+      const fonte = todosScansFeitos.length ? todosScansFeitos : obterScansPadraoFallback();
+      const totalPaginas = Math.ceil(fonte.length / ITENS_POR_PAGINA);
+      if (paginaScansAtual > totalPaginas) paginaScansAtual = totalPaginas;
+
+      const inicioIdx = (paginaScansAtual - 1) * ITENS_POR_PAGINA;
+      const paginaItens = fonte.slice(inicioIdx, inicioIdx + ITENS_POR_PAGINA);
+
+      tbody.innerHTML = paginaItens
+        .map((item, idx) => {
+          const idDet = `det-scan-${paginaScansAtual}-${idx}`;
+          const numScan = String(item.id ?? fonte.length - (inicioIdx + idx)).padStart(3, "0");
+          const alvo = item.nick ?? item.jogador ?? item.alvo ?? "-";
+          const limpo = ehScanLimpo(item);
+          const badgeClasse = limpo ? "badge-clean" : "badge-scan";
+          const textoStatus = item.status ?? item.resultado ?? (limpo ? "SCAN LIMPO" : "SCAN REALIZADO");
+          const deteccao = extrairDeteccao(item) || (limpo ? "Nenhum cheater ou hack detectado." : "Scan concluído.");
+          const extrasHtml = formatarCamposExtras(item, ["alvo"]);
+
+          return `
+            <tr>
+              <td>Scan #${escaparHtml(numScan)}</td>
+              <td><strong>${escaparHtml(alvo)}</strong></td>
+              <td><span class="${badgeClasse}">${escaparHtml(String(textoStatus).toUpperCase())}</span></td>
+              <td>
+                <button class="btn-detalhe" type="button" onclick="alternarDetalheLinha('${idDet}', this)">
+                  Exibir detalhes
+                </button>
+              </td>
+            </tr>
+            <tr class="detalhe-linha" id="${idDet}">
+              <td colspan="4">
+                <div class="detalhe-card">
+                  <div><strong>Resumo / Detecção do Scan #${escaparHtml(numScan)}:</strong> ${escaparHtml(deteccao)}</div>
+                  <div class="detalhe-grid">
+                    <div class="detalhe-item"><strong>Alvo / Nick:</strong> ${escaparHtml(alvo)}</div>
+                    <div class="detalhe-item"><strong>Status:</strong> ${escaparHtml(textoStatus)}</div>
+                    ${extrasHtml}
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      renderizarPaginacao(
+        "paginacao-scans",
+        fonte.length,
+        paginaScansAtual,
+        (novaPag) => {
+          paginaScansAtual = novaPag;
+          renderizarScansFeitos();
+        }
+      );
+    }
+
+    async function sincronizarRegistrosSupabase() {
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=*&order=id.desc&limit=100`,
+          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=*&order=id.desc&limit=500`,
           {
             headers: {
               apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -1182,24 +1482,24 @@
             }
           }
         );
-        if (!res.ok) return;
+        if (!res.ok) {
+          renderizarScansFeitos();
+          return;
+        }
         const dados = await res.json();
-        if (!Array.isArray(dados) || dados.length === 0) return;
+        if (!Array.isArray(dados)) {
+          renderizarScansFeitos();
+          return;
+        }
 
-        const tbody = document.getElementById("lista-banidos-body");
-        tbody.innerHTML = dados
-          .map(
-            (item) => `
-              <tr>
-                <td>#${escaparHtml(item.id ?? "-")}</td>
-                <td>${escaparHtml(item.nick ?? item.jogador ?? "-")}</td>
-                <td>${escaparHtml(item.motivo ?? item.deteccao ?? "Detecção de cheater/hack")}</td>
-                <td><span class="badge-ban">BANIDO</span></td>
-              </tr>
-            `
-          )
-          .join("");
-      } catch (e) {}
+        todosScansFeitos = dados;
+        todosBanidosDetectados = dados.filter((item) => !ehScanLimpo(item));
+
+        renderizarBanidos();
+        renderizarScansFeitos();
+      } catch (e) {
+        renderizarScansFeitos();
+      }
     }
 
     async function sincronizarServidoresAtivosSupabase() {
@@ -1239,7 +1539,8 @@
       } catch (e) {}
     }
 
-    sincronizarBanidosSupabase();
+    renderizarScansFeitos();
+    sincronizarRegistrosSupabase();
     sincronizarServidoresAtivosSupabase();
   </script>
 </body>
