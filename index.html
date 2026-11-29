@@ -538,10 +538,22 @@
     }
 
     .plan-card h3 {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .plan-duracao {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .plan-price {
@@ -560,12 +572,12 @@
     .plan-features {
       list-style: none;
       margin-bottom: 18px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #e2e8f0;
     }
 
     .plan-features li {
-      padding: 5px 0;
+      padding: 4.5px 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
@@ -888,21 +900,24 @@
       <section class="section" id="planos">
         <div class="section-head">
           <h2>Planos</h2>
-          <p>Escolha seu plano e fale direto no WhatsApp para ativação e pagamento.</p>
+          <p>Todos os planos incluem acesso total ao aplicativo e as mesmas funções — o que define cada opção é o tempo de duração.</p>
           <span class="promo-banner">Valores promocionais válidos para os 20 primeiros clientes!</span>
         </div>
 
         <div class="plans-grid">
           <div class="plan-card">
             <div>
-              <span class="plan-tag">Plano Básico • 1 Mês</span>
-              <h3>1 Mês de Acesso</h3>
+              <span class="plan-tag">Opção 1</span>
+              <h3>Plano Básico</h3>
+              <div class="plan-duracao">Duração: 1 Mês</div>
               <div class="plan-price">R$ 10 <span>/ 1 mês</span></div>
               <ul class="plan-features">
-                <li>✔ Scanner normal de Cheater e Hack</li>
-                <li>✔ Scan de Demo (.dem) incluso</li>
-                <li>✔ Relatórios TXT e HTML</li>
-                <li>✔ Duração de 1 mês</li>
+                <li>✔ <strong>Período: 1 mês de acesso</strong></li>
+                <li>✔ Acesso total ao aplicativo</li>
+                <li>✔ Scanner de cheater e hack (aimbot, bot, script, wallhack, opengl32, speed hack)</li>
+                <li>✔ Scanner de bunny hop automático, DLL suspeita, .asi / .ahk e injetor / macro</li>
+                <li>✔ Scanner e leitura de demo (.dem) com demo acessível direto no CS 1.6</li>
+                <li>✔ Relatórios organizados em TXT e HTML</li>
               </ul>
             </div>
             <button
@@ -916,20 +931,23 @@
 
           <div class="plan-card destaque">
             <div>
-              <span class="plan-tag">Plano Médio • 2 Meses</span>
-              <h3>2 Meses de Acesso</h3>
+              <span class="plan-tag">Opção 2</span>
+              <h3>Plano Premium</h3>
+              <div class="plan-duracao">Duração: 2 Meses</div>
               <div class="plan-price">R$ 15 <span>/ 2 meses</span></div>
               <ul class="plan-features">
-                <li>✔ Scanner normal de Cheater e Hack</li>
-                <li>✔ Scan de Demo (.dem) incluso</li>
-                <li>✔ Relatórios TXT e HTML</li>
-                <li>✔ Duração de 2 meses</li>
+                <li>✔ <strong>Período: 2 meses de acesso</strong></li>
+                <li>✔ Acesso total ao aplicativo</li>
+                <li>✔ Scanner de cheater e hack (aimbot, bot, script, wallhack, opengl32, speed hack)</li>
+                <li>✔ Scanner de bunny hop automático, DLL suspeita, .asi / .ahk e injetor / macro</li>
+                <li>✔ Scanner e leitura de demo (.dem) com demo acessível direto no CS 1.6</li>
+                <li>✔ Relatórios organizados em TXT e HTML</li>
               </ul>
             </div>
             <button
               type="button"
               class="btn-wpp-plan"
-              onclick="abrirWhatsAppPlano('Plano Médio - 2 Meses (R$ 15,00)')"
+              onclick="abrirWhatsAppPlano('Plano Premium - 2 Meses (R$ 15,00)')"
             >
               Contratar no WhatsApp
             </button>
@@ -937,20 +955,23 @@
 
           <div class="plan-card">
             <div>
-              <span class="plan-tag">Plano 3 Meses</span>
-              <h3>3 Meses de Acesso</h3>
+              <span class="plan-tag">Opção 3</span>
+              <h3>Plano Platinum</h3>
+              <div class="plan-duracao">Duração: 3 Meses</div>
               <div class="plan-price">R$ 25 <span>/ 3 meses</span></div>
               <ul class="plan-features">
-                <li>✔ Scanner normal de Cheater e Hack</li>
-                <li>✔ Scan de Demo (.dem) incluso</li>
-                <li>✔ Relatórios TXT e HTML</li>
-                <li>✔ Duração de 3 meses</li>
+                <li>✔ <strong>Período: 3 meses de acesso</strong></li>
+                <li>✔ Acesso total ao aplicativo</li>
+                <li>✔ Scanner de cheater e hack (aimbot, bot, script, wallhack, opengl32, speed hack)</li>
+                <li>✔ Scanner de bunny hop automático, DLL suspeita, .asi / .ahk e injetor / macro</li>
+                <li>✔ Scanner e leitura de demo (.dem) com demo acessível direto no CS 1.6</li>
+                <li>✔ Relatórios organizados em TXT e HTML</li>
               </ul>
             </div>
             <button
               type="button"
               class="btn-wpp-plan"
-              onclick="abrirWhatsAppPlano('Plano 3 Meses (R$ 25,00)')"
+              onclick="abrirWhatsAppPlano('Plano Platinum - 3 Meses (R$ 25,00)')"
             >
               Contratar no WhatsApp
             </button>
