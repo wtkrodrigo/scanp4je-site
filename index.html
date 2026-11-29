@@ -1356,322 +1356,483 @@
           </div>
         </div>
       </section>
-<!-- ==================== FIM PARTE 2 ==================== -->
-cadastroPendenteVerificacao = null;
-        if (btnConfirmar) btnConfirmar.disabled = false;
-        if (inputCod) inputCod.value = "";
-        document.getElementById("box-confirmar-codigo-email").style.display = "none";
-        document.getElementById("form-cadastro-conta").style.display = "block";
-        document.getElementById("form-cadastro-conta").reset();
-        document.getElementById("btn-enviar-cadastro").disabled = false;
-        document.getElementById("top-login").value = login;
-        msg.className = "pix-status-msg ok";
-        msg.textContent = "Cadastro criado com sucesso! Acesse sua conta agora.";
-      } catch (e) {
-        if (btnConfirmar) btnConfirmar.disabled = false;
-        msg.className = "pix-status-msg erro";
-        msg.textContent = "Erro de rede ao cadastrar conta no site.";
-      }
-    }
+<!-- ==================== PARTE 3 ==================== -->
+      <!-- SCANS FEITOS -->
+      <section class="section" id="scans-feitos">
+        <div class="section-head">
+          <h2>Scans Feitos</h2>
+          <p>Últimos scans realizados com paginação automática (10 por página) e detalhes completos de cada scan.</p>
+        </div>
+        <div class="panel-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Scan Feito</th>
+                <th>Nick / Alvo</th>
+                <th>Status</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="lista-scans-body"></tbody>
+          </table>
+          <div class="pagination-bar" id="paginacao-scans"></div>
+        </div>
+      </section>
 
-    async function recuperarSenhaPorEmail(event) {
-      event.preventDefault();
-      const email = document.getElementById("rec-email").value.trim();
-      const msg = document.getElementById("conta-modal-msg");
-      msg.style.display = "block";
-      msg.className = "pix-status-msg";
-      msg.textContent = "Buscando conta do site...";
+      <!-- RECURSOS -->
+      <section class="section" id="recursos">
+        <div class="section-head">
+          <h2>Scanner de Cheater e Análise de Demo</h2>
+          <p>Atualização semanal acompanhando o cenário de 2026 e preparado para 2027.</p>
+        </div>
+        <div class="cards-3">
+          <div class="tech-card">
+            <h3>Scanner para Pegar Cheater e Hack</h3>
+            <p>
+              Verifica aimbot/script, wallhack, opengl32, speed hack, bunny hop automático, DLL suspeita,
+              arquivos .asi/.ahk e injetor/macro.
+            </p>
+          </div>
+          <div class="tech-card">
+            <h3>Scanner de Demo e Assistir no CS 1.6</h3>
+            <p>
+              Lê arquivos <code>.dem</code>, mostra mapa, chunks/frames, SHA-256, pontos de averiguação
+              e abre direto no CS 1.6.
+            </p>
+          </div>
+          <div class="tech-card">
+            <h3>Relatórios TXT e HTML</h3>
+            <p>
+              Gera registro organizado para conferência rápida de scans, averiguações e histórico.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      try {
-        const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}?email=eq.${encodeURIComponent(email)}&select=login,senha,nome&limit=1`,
-          {
-            headers: {
-              apikey: SUPABASE_PUBLISHABLE_KEY,
-              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-            }
-          }
-        );
-        const dados = await resp.json().catch(() => []);
-        if (!resp.ok || !Array.isArray(dados) || dados.length === 0) {
-          msg.className = "pix-status-msg erro";
-          msg.textContent = "Nenhuma conta do site encontrada com esse e-mail.";
-          return;
-        }
+      <!-- PRINTS -->
+      <section class="section" id="prints">
+        <div class="section-head">
+          <h2>Prints do Programa</h2>
+          <p>Telas reais do ScanP4jÉ v1.1.6 sem recorte forçado.</p>
+        </div>
+        <div class="gallery">
+          <div class="shot">
+            <div class="shot-img">
+              <img src="login.png" alt="Tela inicial e login ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Início e Login</h3>
+              <p>Acesso inicial com versão v1.1.6.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="abascan-demo.png" alt="Aba scan e demo ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Aba Scan e Demo</h3>
+              <p>Funções de scan de cheater e análise de demo.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="Scan-Feitos.png" alt="Scans feitos ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Scans Feitos</h3>
+              <p>Histórico de scans realizados.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="relatorio-demo.png" alt="Relatório de demo ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Relatório de Demo</h3>
+              <p>Análise de demo e abertura no CS 1.6.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="relatorio-scan-html.png" alt="Relatório HTML ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Relatório HTML</h3>
+              <p>Resumo detalhado no navegador.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        const acc = dados[0];
-        msg.className = "pix-status-msg ok";
-        msg.textContent = `Conta do site encontrada — Login: ${acc.login} | Senha: ${acc.senha}`;
-      } catch (e) {
-        msg.className = "pix-status-msg erro";
-        msg.textContent = "Erro ao buscar recuperação.";
-      }
-    }
+      <footer>
+        ScanP4jÉ v1.1.6 • Scanner de Cheater, Hack e Demo CS 1.6
+      </footer>
+    </main>
+  </div>
 
-    function alternarDetalheLinha(idLinha, botao) {
-      const linha = document.getElementById(idLinha);
-      if (!linha) return;
-      const aberta = linha.classList.toggle("aberta");
-      botao.textContent = aberta ? "Ocultar detalhes" : "Exibir detalhes";
-    }
+  <!-- MODAL DE CADASTRO E RECUPERAÇÃO DE CONTA DO SITE -->
+  <div id="conta-modal-backdrop" class="pix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="conta-modal-titulo">
+    <div class="pix-modal">
+      <div class="pix-modal-head">
+        <h3 id="conta-modal-titulo">Criar Conta no Site</h3>
+        <button type="button" class="pix-close-btn" onclick="fecharModalConta()">✕</button>
+      </div>
 
-    function extrairDeteccao(item) {
-      const candidatos = [
-        item.motivo,
-        item.deteccao,
-        item.deteccoes,
-        item.cheat,
-        item.hack,
-        item.suspeita,
-        item.diagnostico
-      ];
-      for (const val of candidatos) {
-        if (val && String(val).trim() !== "") {
-          return String(val).trim();
-        }
-      }
-      return "";
-    }
+      <form id="form-cadastro-conta" onsubmit="cadastrarNovaConta(event)">
+        <label class="pix-label" for="reg-nome">Seu Nome</label>
+        <input id="reg-nome" class="pix-input" type="text" required placeholder="Seu nome" />
 
-    function ehScanLimpo(item) {
-      const textoCombinado = [
-        item.status,
-        item.resultado,
-        item.situacao,
-        item.estado,
-        item.motivo,
-        item.deteccao,
-        item.deteccoes,
-        item.banido,
-        item.flagrado
-      ]
-        .filter((v) => v !== null && v !== undefined)
-        .join(" ")
-        .toLowerCase();
+        <label class="pix-label" for="reg-login">Login do Site</label>
+        <input id="reg-login" class="pix-input" type="text" required placeholder="Escolha seu login no site" />
 
-      if (typeof item.banido === "boolean" && item.banido === false) return true;
-      if (typeof item.flagrado === "boolean" && item.flagrado === false) return true;
+        <label class="pix-label" for="reg-email">E-mail (para confirmar e recuperar senha)</label>
+        <input id="reg-email" class="pix-input" type="email" required placeholder="seu@email.com" />
 
-      return /\b(limpo|clean|legit|sem\s*(cheat|hack|detec|suspeit)|nenhuma\s*detec|ok|seguro|liberado)\b/i.test(
-        textoCombinado
-      );
-    }
+        <label class="pix-label" for="reg-senha">Senha do Site</label>
+        <input id="reg-senha" class="pix-input" type="password" required placeholder="Crie uma senha" />
 
-    function formatarCamposExtras(item, chavesIgnoradas = []) {
-      const ignorar = new Set(["id", "nick", "jogador", "alvo", "motivo", "deteccao", "status", "resultado", ...chavesIgnoradas]);
-      const partes = [];
-      for (const [chave, valor] of Object.entries(item || {})) {
-        if (ignorar.has(chave)) continue;
-        if (valor === null || valor === undefined || String(valor).trim() === "") continue;
-        partes.push(
-          `<div class="detalhe-item"><strong>${escaparHtml(chave)}:</strong> ${escaparHtml(
-            typeof valor === "object" ? JSON.stringify(valor) : valor
-          )}</div>`
-        );
-      }
-      return partes.join("");
-    }
+        <button type="submit" id="btn-enviar-cadastro" class="pix-btn-confirm">Criar conta no site</button>
+      </form>
 
-    function renderizarPaginacao(containerId, totalItens, paginaAtual, aoMudarPagina) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
+      <div id="box-confirmar-codigo-email" style="display: none; margin-top: 10px;">
+        <p id="texto-instrucao-codigo" style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+          Enviamos um código de 6 dígitos para o seu e-mail. Digite abaixo para confirmar:
+        </p>
 
-      const totalPaginas = Math.max(1, Math.ceil(totalItens / ITENS_POR_PAGINA));
-      if (totalItens === 0) {
-        container.innerHTML = "";
-        return;
-      }
+        <label class="pix-label" for="input-codigo-verificacao">Código de 6 dígitos</label>
+        <input
+          id="input-codigo-verificacao"
+          class="pix-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="000000"
+          autocomplete="one-time-code"
+        />
 
-      const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA + 1;
-      const fim = Math.min(totalItens, paginaAtual * ITENS_POR_PAGINA);
-
-      let botoesPaginas = "";
-      const janela = 2;
-      const startPage = Math.max(1, paginaAtual - janela);
-      const endPage = Math.min(totalPaginas, paginaAtual + janela);
-
-      for (let p = startPage; p <= endPage; p++) {
-        botoesPaginas += `
-          <button
-            type="button"
-            class="page-btn ${p === paginaAtual ? "ativa" : ""}"
-            data-page="${p}"
-          >
-            ${p}
+        <div class="pix-btn-row" style="margin-top: 10px;">
+          <button type="button" id="btn-confirmar-codigo" class="pix-btn-confirm" onclick="confirmarCodigoVerificacao()">
+            Confirmar código e criar conta
           </button>
-        `;
-      }
-
-      container.innerHTML = `
-        <span>Exibindo <strong>${inicio}–${fim}</strong> de <strong>${totalItens}</strong> • Página <strong>${paginaAtual}</strong> de <strong>${totalPaginas}</strong></span>
-        <div class="pagination-controls">
-          <button type="button" class="page-btn" data-page="${paginaAtual - 1}" ${paginaAtual <= 1 ? "disabled" : ""}>
-            ◀ Anterior
-          </button>
-          ${botoesPaginas}
-          <button type="button" class="page-btn" data-page="${paginaAtual + 1}" ${paginaAtual >= totalPaginas ? "disabled" : ""}>
-            Próxima ▶
+          <button type="button" class="pix-btn-sec" onclick="voltarParaFormularioCadastro()">
+            Voltar / alterar dados
           </button>
         </div>
-      `;
+      </div>
 
-      container.querySelectorAll("button[data-page]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const novaPag = Number(btn.getAttribute("data-page"));
-          if (novaPag >= 1 && novaPag <= totalPaginas && novaPag !== paginaAtual) {
-            aoMudarPagina(novaPag);
-          }
-        });
-      });
+      <form id="form-recuperar-conta" style="display: none;" onsubmit="recuperarSenhaPorEmail(event)">
+        <label class="pix-label" for="rec-email">E-mail cadastrado no site</label>
+        <input id="rec-email" class="pix-input" type="email" required placeholder="Digite seu e-mail" />
+
+        <button type="submit" class="pix-btn-confirm">Buscar dados da conta</button>
+      </form>
+
+      <div id="conta-modal-msg" class="pix-status-msg" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PIX + CADASTRO DO PROGRAMA APÓS APROVAÇÃO -->
+  <div id="pix-modal-backdrop" class="pix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pix-modal-titulo">
+    <div class="pix-modal">
+      <div class="pix-modal-head">
+        <h3 id="pix-modal-titulo">Pagamento via Pix</h3>
+        <button type="button" class="pix-close-btn" onclick="fecharModalPix()">✕</button>
+      </div>
+
+      <div class="pix-resumo">
+        <div>
+          <strong id="pix-plano-nome">Plano</strong>
+          <div id="pix-plano-valor" style="color: var(--cyan); font-weight: 800;"></div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 11px; color: var(--muted);">Tempo restante</div>
+          <div id="pix-cronometro" class="pix-timer">10:00</div>
+        </div>
+      </div>
+
+      <div id="pix-pagamento-area">
+        <div class="pix-qr-wrap" id="pix-qr-container" style="display: none;">
+          <img id="pix-qr-img" src="" alt="QR Code Pix Mercado Pago" />
+        </div>
+
+        <label class="pix-label" for="pix-copia-cola">Código Pix Copia e Cola</label>
+        <textarea id="pix-copia-cola" class="pix-copia-box" readonly placeholder="Gerando código Pix..."></textarea>
+
+        <div class="pix-btn-row">
+          <button type="button" class="pix-btn-sec" onclick="copiarCodigoPix()">Copiar código Pix</button>
+          <button type="button" class="pix-btn-sec" onclick="verificarStatusPix(true)">Verificar pagamento agora</button>
+        </div>
+      </div>
+
+      <div id="pix-status-box" class="pix-status-msg">Aguardando pagamento Pix...</div>
+
+      <form id="pix-cadastro-form" class="cadastro-box" onsubmit="enviarCadastroPix(event)">
+        <h4 style="color: var(--clean-badge); margin-bottom: 8px; font-size: 15px;">
+          Pix aprovado! Cadastre o acesso do programa e servidor:
+        </h4>
+
+        <label class="pix-label" for="cad-nome">Dono Responsável</label>
+        <input id="cad-nome" class="pix-input" type="text" required placeholder="Nome do responsável" />
+
+        <label class="pix-label" for="cad-login">Login do Programa</label>
+        <input id="cad-login" class="pix-input" type="text" required placeholder="Login para entrar no programa" />
+
+        <label class="pix-label" for="cad-senha">Senha do Programa</label>
+        <input id="cad-senha" class="pix-input" type="password" required placeholder="Senha para entrar no programa" />
+
+        <label class="pix-label" for="cad-servidor">Nome do Servidor (obrigatório)</label>
+        <input id="cad-servidor" class="pix-input" type="text" required placeholder="Ex: Meu Servidor CS 1.6 #01" />
+
+        <button type="submit" id="btn-concluir-cadastro" class="pix-btn-confirm">
+          Concluir cadastro e ativar acesso
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <a
+    id="btn-whatsapp-flutuante"
+    class="whatsapp-float"
+    href="https://wa.me/5513996261907?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20ScanP4j%C3%89%20v1.1.6%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20planos."
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar no WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.402-1.478l-.388-.23-4.028 1.056 1.076-3.926-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.506 3.112a10.548 10.548 0 0 1 3.11 7.512c0 5.856-4.764 10.612-10.616 10.612zm5.826-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.504-.16-.718.16-.212.32-.824 1.038-1.01 1.25-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.73-.984-2.368-.258-.622-.522-.538-.718-.548l-.612-.01c-.212 0-.558.08-.85.4-.292.32-1.116 1.09-1.116 2.66s1.142 3.086 1.302 3.298c.16.214 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.614-.092 1.888-.772 2.154-1.518.266-.744.266-1.382.186-1.516-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const ITENS_POR_PAGINA = 10;
+
+    const WHATSAPP_NUMERO = "5513996261907";
+    const SUPABASE_URL = "https://zigschgnvfcqkozstdmi.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
+
+    const TABELA_USUARIOS_SITE = "usuarios_site";
+    const TABELA_BANIDOS = "scans_banidos";
+    const TABELA_ACESSOS = "acessos";
+    const FONTE_SERVIDORES = "servidores_ativos";
+    const COLUNA_SERVIDOR = "servidor";
+
+    let todosBanidosDetectados = [];
+    let todosScansFeitos = [];
+    let paginaBanidosAtual = 1;
+    let paginaScansAtual = 1;
+
+    let usuarioSiteLogado = null;
+    let acessoProgramaVinculado = null;
+    let pedidoPixAtual = null;
+    let intervalCronometro = null;
+    let intervalConsultaPix = null;
+    let pagamentoAprovadoAtual = false;
+    let cadastroPendenteVerificacao = null;
+
+    function abrirWhatsAppPlano(nomePlano) {
+      const extraConta = usuarioSiteLogado ? ` (Site: ${usuarioSiteLogado.login})` : "";
+      const texto = `Olá! Tenho interesse no ${nomePlano}${extraConta} do ScanP4jÉ v1.1.6. Como faço para contratar?`;
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
     }
 
-    function renderizarBanidos() {
-      const tbody = document.getElementById("lista-banidos-body");
-      if (!tbody) return;
+    function escaparHtml(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      if (!todosBanidosDetectados.length) {
-        tbody.innerHTML = `
-          <tr>
-            <td class="empty-row" colspan="5">Nenhuma detecção de cheater/hack registrada no momento.</td>
-          </tr>
-        `;
-        renderizarPaginacao("paginacao-banidos", 0, 1, () => {});
+    async function buscarAcessoProgramaPorLogin(loginBusca) {
+      if (!loginBusca) return null;
+      try {
+        const url =
+          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}` +
+          `?login=eq.${encodeURIComponent(loginBusca)}` +
+          `&select=login,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
+        const resp = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        const linhas = await resp.json().catch(() => []);
+        return resp.ok && Array.isArray(linhas) && linhas.length > 0 ? linhas[0] : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function atualizarInterfaceConta() {
+      const formLogin = document.getElementById("form-login-topo");
+      const sessaoBox = document.getElementById("sessao-logada-topo");
+      const banner = document.getElementById("plano-ativo-banner");
+
+      if (!usuarioSiteLogado) {
+        if (formLogin) formLogin.style.display = "flex";
+        if (sessaoBox) sessaoBox.style.display = "none";
+        if (banner) banner.classList.remove("visivel");
         return;
       }
 
-      const totalPaginas = Math.ceil(todosBanidosDetectados.length / ITENS_POR_PAGINA);
-      if (paginaBanidosAtual > totalPaginas) paginaBanidosAtual = totalPaginas;
+      if (formLogin) formLogin.style.display = "none";
+      if (sessaoBox) sessaoBox.style.display = "flex";
+      if (banner) banner.classList.add("visivel");
 
-      const inicioIdx = (paginaBanidosAtual - 1) * ITENS_POR_PAGINA;
-      const paginaItens = todosBanidosDetectados.slice(inicioIdx, inicioIdx + ITENS_POR_PAGINA);
+      document.getElementById("sessao-login-nome").textContent = usuarioSiteLogado.login;
 
-      tbody.innerHTML = paginaItens
-        .map((item, idx) => {
-          const idDet = `det-ban-${paginaBanidosAtual}-${idx}`;
-          const nick = item.nick ?? item.jogador ?? item.alvo ?? "-";
-          const deteccao = extrairDeteccao(item) || "Cheater / Hack detectado";
-          const extrasHtml = formatarCamposExtras(item);
+      const prog = acessoProgramaVinculado;
+      const estaAtivo = Boolean(prog && prog.ativo);
+      const badge = document.getElementById("sessao-plano-badge");
+      badge.textContent = estaAtivo ? "PROGRAMA ATIVO" : "SEM PLANO NO PROGRAMA";
+      badge.className = estaAtivo ? "badge-clean" : "badge-ban";
 
-          return `
-            <tr>
-              <td>#${escaparHtml(item.id ?? inicioIdx + idx + 1)}</td>
-              <td><strong>${escaparHtml(nick)}</strong></td>
-              <td>${escaparHtml(deteccao)}</td>
-              <td><span class="badge-ban">BANIDO</span></td>
-              <td>
-                <button class="btn-detalhe" type="button" onclick="alternarDetalheLinha('${idDet}', this)">
-                  Exibir detalhes
-                </button>
-              </td>
-            </tr>
-            <tr class="detalhe-linha" id="${idDet}">
-              <td colspan="5">
-                <div class="detalhe-card">
-                  <div><strong>Detecção / Motivo do Banimento:</strong> ${escaparHtml(deteccao)}</div>
-                  <div class="detalhe-grid">
-                    <div class="detalhe-item"><strong>ID:</strong> #${escaparHtml(item.id ?? "-")}</div>
-                    <div class="detalhe-item"><strong>Nick / Jogador:</strong> ${escaparHtml(nick)}</div>
-                    ${extrasHtml}
-                  </div>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      renderizarPaginacao(
-        "paginacao-banidos",
-        todosBanidosDetectados.length,
-        paginaBanidosAtual,
-        (novaPag) => {
-          paginaBanidosAtual = novaPag;
-          renderizarBanidos();
-        }
-      );
+      document.getElementById("info-contrato-plano").textContent =
+        prog?.contrato_plano || "Conta do site (sem plano ativo no programa)";
+      document.getElementById("info-servidor-conta").textContent =
+        prog?.servidor ? `• Servidor: ${prog.servidor}` : "";
+      document.getElementById("info-validade-conta").textContent = prog
+        ? `Início: ${prog.data_inicio || "-"} • Expira: ${prog.data_expiracao || "-"}`
+        : "Pague um plano via Pix para cadastrar seu login/senha do programa.";
     }
 
-    function obterScansPadraoFallback() {
-      return [
-        {
-          id: "002",
-          alvo: "TT - p4JÉ",
-          status_scan: "SCAN REALIZADO",
-          deteccao: "Verificação de módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6."
-        },
-        {
-          id: "001",
-          alvo: "TT - p4JÉ",
-          status_scan: "SCAN REALIZADO",
-          deteccao: "Scan sincronizado com registro salvo no ScanP4jÉ v1.1.6."
-        }
-      ];
-    }
+    async function fazerLoginTopo(event) {
+      event.preventDefault();
+      const loginInput = document.getElementById("top-login").value.trim();
+      const senhaInput = document.getElementById("top-senha").value;
+      const erroEl = document.getElementById("top-login-erro");
+      erroEl.textContent = "Entrando...";
 
-    function renderizarScansFeitos() {
-      const tbody = document.getElementById("lista-scans-body");
-      if (!tbody) return;
-
-      const fonte = todosScansFeitos.length ? todosScansFeitos : obterScansPadraoFallback();
-      const totalPaginas = Math.ceil(fonte.length / ITENS_POR_PAGINA);
-      if (paginaScansAtual > totalPaginas) paginaScansAtual = totalPaginas;
-
-      const inicioIdx = (paginaScansAtual - 1) * ITENS_POR_PAGINA;
-      const paginaItens = fonte.slice(inicioIdx, inicioIdx + ITENS_POR_PAGINA);
-
-      tbody.innerHTML = paginaItens
-        .map((item, idx) => {
-          const idDet = `det-scan-${paginaScansAtual}-${idx}`;
-          const numScan = String(item.id ?? fonte.length - (inicioIdx + idx)).padStart(3, "0");
-          const alvo = item.nick ?? item.jogador ?? item.alvo ?? "-";
-          const limpo = ehScanLimpo(item);
-          const badgeClasse = limpo ? "badge-clean" : "badge-scan";
-          const textoStatus = item.status ?? item.resultado ?? (limpo ? "SCAN LIMPO" : "SCAN REALIZADO");
-          const deteccao = extrairDeteccao(item) || (limpo ? "Nenhum cheater ou hack detectado." : "Scan concluído.");
-          const extrasHtml = formatarCamposExtras(item, ["alvo"]);
-
-          return `
-            <tr>
-              <td>Scan #${escaparHtml(numScan)}</td>
-              <td><strong>${escaparHtml(alvo)}</strong></td>
-              <td><span class="${badgeClasse}">${escaparHtml(String(textoStatus).toUpperCase())}</span></td>
-              <td>
-                <button class="btn-detalhe" type="button" onclick="alternarDetalheLinha('${idDet}', this)">
-                  Exibir detalhes
-                </button>
-              </td>
-            </tr>
-            <tr class="detalhe-linha" id="${idDet}">
-              <td colspan="4">
-                <div class="detalhe-card">
-                  <div><strong>Resumo / Detecção do Scan #${escaparHtml(numScan)}:</strong> ${escaparHtml(deteccao)}</div>
-                  <div class="detalhe-grid">
-                    <div class="detalhe-item"><strong>Alvo / Nick:</strong> ${escaparHtml(alvo)}</div>
-                    <div class="detalhe-item"><strong>Status:</strong> ${escaparHtml(textoStatus)}</div>
-                    ${extrasHtml}
-                  </div>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      renderizarPaginacao(
-        "paginacao-scans",
-        fonte.length,
-        paginaScansAtual,
-        (novaPag) => {
-          paginaScansAtual = novaPag;
-          renderizarScansFeitos();
-        }
-      );
-    }
-
-    async function sincronizarRegistrosSupabase() {
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=*&order=id.desc&limit=500`,
+        const url =
+          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}` +
+          `?login=eq.${encodeURIComponent(loginInput)}` +
+          `&senha=eq.${encodeURIComponent(senhaInput)}` +
+          `&select=id,nome,login,email,email_verificado&limit=1`;
+
+        const resp = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+
+        const linhas = await resp.json().catch(() => []);
+        if (!resp.ok || !Array.isArray(linhas) || linhas.length === 0) {
+          erroEl.textContent = "Login ou senha do site inválidos.";
+          return;
+        }
+
+        usuarioSiteLogado = linhas[0];
+        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(usuarioSiteLogado.login);
+        erroEl.textContent = "";
+        atualizarInterfaceConta();
+      } catch (e) {
+        erroEl.textContent = "Erro ao consultar conta do site.";
+      }
+    }
+
+    function sairContaTopo() {
+      usuarioSiteLogado = null;
+      acessoProgramaVinculado = null;
+      document.getElementById("form-login-topo").reset();
+      atualizarInterfaceConta();
+    }
+
+    function voltarParaFormularioCadastro() {
+      cadastroPendenteVerificacao = null;
+      const boxCod = document.getElementById("box-confirmar-codigo-email");
+      const formCad = document.getElementById("form-cadastro-conta");
+      const inputCod = document.getElementById("input-codigo-verificacao");
+      const msg = document.getElementById("conta-modal-msg");
+      const btn = document.getElementById("btn-enviar-cadastro");
+
+      if (inputCod) inputCod.value = "";
+      if (boxCod) boxCod.style.display = "none";
+      if (formCad) formCad.style.display = "block";
+      if (btn) btn.disabled = false;
+      if (msg) {
+        msg.style.display = "none";
+        msg.textContent = "";
+      }
+    }
+
+    function abrirModalConta(modo) {
+      const backdrop = document.getElementById("conta-modal-backdrop");
+      const titulo = document.getElementById("conta-modal-titulo");
+      const formCad = document.getElementById("form-cadastro-conta");
+      const boxCod = document.getElementById("box-confirmar-codigo-email");
+      const formRec = document.getElementById("form-recuperar-conta");
+      const msg = document.getElementById("conta-modal-msg");
+
+      msg.style.display = "none";
+      msg.textContent = "";
+
+      if (modo === "recuperar") {
+        titulo.textContent = "Recuperar Conta do Site pelo E-mail";
+        formCad.style.display = "none";
+        if (boxCod) boxCod.style.display = "none";
+        formRec.style.display = "block";
+      } else {
+        titulo.textContent = "Criar Conta no Site";
+        formRec.style.display = "none";
+        if (cadastroPendenteVerificacao) {
+          formCad.style.display = "none";
+          if (boxCod) boxCod.style.display = "block";
+        } else {
+          formCad.style.display = "block";
+          if (boxCod) boxCod.style.display = "none";
+        }
+      }
+
+      backdrop.classList.add("aberto");
+    }
+
+    function fecharModalConta() {
+      document.getElementById("conta-modal-backdrop")?.classList.remove("aberto");
+    }
+
+    function gerarCodigoSeisDigitos() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    async function dispararEmailSupabase(payload) {
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/functions/v1/enviar-email-conta`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json().catch(() => ({}));
+        return { ok: resp.ok && data?.ok !== false, erro: data?.erro || data?.message || "" };
+      } catch (e) {
+        return { ok: false, erro: "Falha ao conectar na função de envio de e-mail." };
+      }
+    }
+
+    async function cadastrarNovaConta(event) {
+      event.preventDefault();
+      const nome = document.getElementById("reg-nome").value.trim();
+      const login = document.getElementById("reg-login").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const senha = document.getElementById("reg-senha").value;
+      const msg = document.getElementById("conta-modal-msg");
+      const btn = document.getElementById("btn-enviar-cadastro");
+
+      msg.style.display = "block";
+      msg.className = "pix-status-msg";
+      msg.textContent = "Enviando código de verificação para seu e-mail...";
+      btn.disabled = true;
+
+      try {
+        const checkResp = await fetch(
+          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}?login=eq.${encodeURIComponent(login)}&select=login&limit=1`,
           {
             headers: {
               apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -1679,367 +1840,103 @@ cadastroPendenteVerificacao = null;
             }
           }
         );
-        if (!res.ok) {
-          renderizarScansFeitos();
+        const existentes = await checkResp.json().catch(() => []);
+        if (Array.isArray(existentes) && existentes.length > 0) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = "Esse login do site já está em uso. Escolha outro.";
+          btn.disabled = false;
           return;
         }
-        const dados = await res.json();
-        if (!Array.isArray(dados)) {
-          renderizarScansFeitos();
-          return;
-        }
 
-        todosScansFeitos = dados;
-        todosBanidosDetectados = dados.filter((item) => !ehScanLimpo(item));
-
-        renderizarBanidos();
-        renderizarScansFeitos();
-      } catch (e) {
-        renderizarScansFeitos();
-      }
-    }
-
-    async function sincronizarServidoresAtivosSupabase() {
-      try {
-        const url =
-          `${SUPABASE_URL}/rest/v1/${encodeURIComponent(FONTE_SERVIDORES)}` +
-          `?select=${encodeURIComponent(COLUNA_SERVIDOR)}` +
-          `&order=${encodeURIComponent(COLUNA_SERVIDOR)}.asc`;
-
-        const res = await fetch(url, {
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          }
+        const codigo = gerarCodigoSeisDigitos();
+        const envioEmail = await dispararEmailSupabase({
+          tipo: "verificacao_email",
+          email,
+          login,
+          nome,
+          codigo
         });
-        if (!res.ok) return;
-        const dados = await res.json();
-        if (!Array.isArray(dados) || dados.length === 0) return;
 
-        const servidoresLimpos = dados
-          .map((item) => String(item[COLUNA_SERVIDOR] ?? "").trim())
-          .filter((nome) => nome.length > 0);
-
-        if (servidoresLimpos.length === 0) return;
-
-        const tbody = document.getElementById("lista-servidores-body");
-        tbody.innerHTML = servidoresLimpos
-          .map(
-            (nomeServidor) => `
-              <tr>
-                <td><strong>${escaparHtml(nomeServidor)}</strong></td>
-              </tr>
-            `
-          )
-          .join("");
-      } catch (e) {}
-    }
-
-    function limparTimersPix() {
-      if (intervalCronometro) {
-        clearInterval(intervalCronometro);
-        intervalCronometro = null;
-      }
-      if (intervalConsultaPix) {
-        clearInterval(intervalConsultaPix);
-        intervalConsultaPix = null;
-      }
-    }
-
-    function setStatusPix(texto, tipo = "") {
-      const box = document.getElementById("pix-status-box");
-      if (!box) return;
-      box.textContent = texto;
-      box.className = `pix-status-msg ${tipo}`.trim();
-    }
-
-    function fecharModalPix() {
-      limparTimersPix();
-      const backdrop = document.getElementById("pix-modal-backdrop");
-      if (backdrop) backdrop.classList.remove("aberto");
-    }
-
-    function atualizarCronometroVisual(expiraEmIso) {
-      const el = document.getElementById("pix-cronometro");
-      if (!el) return;
-
-      const restanteMs = new Date(expiraEmIso).getTime() - Date.now();
-      if (restanteMs <= 0) {
-        el.textContent = "00:00";
-        el.classList.add("expirado");
-        marcarPixComoExpirado();
-        return;
-      }
-
-      el.classList.remove("expirado");
-      const totalSeg = Math.floor(restanteMs / 1000);
-      const min = String(Math.floor(totalSeg / 60)).padStart(2, "0");
-      const seg = String(totalSeg % 60).padStart(2, "0");
-      el.textContent = `${min}:${seg}`;
-    }
-
-    function marcarPixComoExpirado() {
-      if (pagamentoAprovadoAtual) return;
-      limparTimersPix();
-      setStatusPix("Tempo do Pix expirado. Feche e clique novamente no plano para gerar um novo Pix.", "erro");
-    }
-
-    function liberarFormularioCadastro() {
-      pagamentoAprovadoAtual = true;
-      limparTimersPix();
-      const pagArea = document.getElementById("pix-pagamento-area");
-      const formCad = document.getElementById("pix-cadastro-form");
-      if (pagArea) pagArea.style.display = "none";
-      if (formCad) formCad.classList.add("visivel");
-
-      if (usuarioSiteLogado) {
-        const cadNome = document.getElementById("cad-nome");
-        if (cadNome && !cadNome.value) cadNome.value = usuarioSiteLogado.nome || "";
-      }
-
-      setStatusPix("Pagamento Pix aprovado! Cadastre o login, senha e servidor do programa.", "ok");
-    }
-
-    async function iniciarCompraPix(codigoPlano) {
-      if (!usuarioSiteLogado || !usuarioSiteLogado.login) {
-        const msgTopo = document.getElementById("top-login-erro");
-        if (msgTopo) {
-          msgTopo.textContent = "Faça login no site ou cadastre-se para pagar com Pix.";
+        if (!envioEmail.ok) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = envioEmail.erro || "Não foi possível enviar o código para o e-mail informado.";
+          btn.disabled = false;
+          return;
         }
-        document.getElementById("top-login")?.focus();
-        alert("Para pagar via Pix, faça login na sua conta do site no topo (ou cadastre-se). Se preferir, você pode contratar pelo WhatsApp.");
+
+        cadastroPendenteVerificacao = { nome, login, email, senha, codigo };
+        document.getElementById("form-cadastro-conta").style.display = "none";
+        document.getElementById("box-confirmar-codigo-email").style.display = "block";
+        document.getElementById("texto-instrucao-codigo").textContent =
+          `Enviamos um código de 6 dígitos para ${email}. Digite abaixo para confirmar:`;
+        const inputCod = document.getElementById("input-codigo-verificacao");
+        if (inputCod) {
+          inputCod.value = "";
+          inputCod.focus();
+        }
+        msg.className = "pix-status-msg";
+        msg.textContent = "Código enviado! Vá ao seu e-mail e digite o código na caixa acima.";
+      } catch (e) {
+        msg.className = "pix-status-msg erro";
+        msg.textContent = "Erro de rede ao cadastrar conta no site.";
+        btn.disabled = false;
+      }
+    }
+
+    async function confirmarCodigoVerificacao() {
+      const msg = document.getElementById("conta-modal-msg");
+      const inputCod = document.getElementById("input-codigo-verificacao");
+      const btnConfirmar = document.getElementById("btn-confirmar-codigo");
+
+      if (!cadastroPendenteVerificacao) {
+        msg.style.display = "block";
+        msg.className = "pix-status-msg erro";
+        msg.textContent = "Nenhum cadastro pendente encontrado. Preencha o formulário novamente.";
         return;
       }
 
-      limparTimersPix();
-      pagamentoAprovadoAtual = false;
-      pedidoPixAtual = null;
-
-      const backdrop = document.getElementById("pix-modal-backdrop");
-      const qrWrap = document.getElementById("pix-qr-container");
-      const qrImg = document.getElementById("pix-qr-img");
-      const copiaEl = document.getElementById("pix-copia-cola");
-      const pagArea = document.getElementById("pix-pagamento-area");
-      const formCad = document.getElementById("pix-cadastro-form");
-      const cronEl = document.getElementById("pix-cronometro");
-
-      if (formCad) {
-        formCad.classList.remove("visivel");
-        formCad.reset();
-      }
-      if (pagArea) pagArea.style.display = "block";
-      if (qrWrap) qrWrap.style.display = "none";
-      if (qrImg) qrImg.src = "";
-      if (copiaEl) copiaEl.value = "";
-      if (cronEl) {
-        cronEl.classList.remove("expirado");
-        cronEl.textContent = "10:00";
+      const digitado = String(inputCod?.value || "").replace(/\D+/g, "").trim();
+      if (digitado !== cadastroPendenteVerificacao.codigo) {
+        msg.style.display = "block";
+        msg.className = "pix-status-msg erro";
+        msg.textContent = "Código de confirmação incorreto. Confira o e-mail e tente novamente.";
+        inputCod?.focus();
+        return;
       }
 
-      document.getElementById("pix-plano-nome").textContent = "Gerando cobrança...";
-      document.getElementById("pix-plano-valor").textContent = "";
-      setStatusPix("Conectando ao Mercado Pago para gerar o Pix...", "");
-      backdrop.classList.add("aberto");
-
-      const emailValido =
-        usuarioSiteLogado.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(usuarioSiteLogado.email.trim())
-          ? usuarioSiteLogado.email.trim()
-          : `${String(usuarioSiteLogado.login).replace(/[^a-zA-Z0-9._-]/g, "") || "cliente"}@scanpaje.com.br`;
+      const { nome, login, email, senha, codigo } = cadastroPendenteVerificacao;
+      msg.style.display = "block";
+      msg.className = "pix-status-msg";
+      msg.textContent = "Código confirmado! Criando sua conta...";
+      if (btnConfirmar) btnConfirmar.disabled = true;
 
       try {
-        const resp = await fetch(`${SUPABASE_URL}/functions/v1/criar-pix-mp`, {
+        const insertResp = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Prefer: "return=representation",
             apikey: SUPABASE_PUBLISHABLE_KEY,
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
           },
           body: JSON.stringify({
-            plano: codigoPlano,
-            login: usuarioSiteLogado.login,
-            email: emailValido,
-            payer_email: emailValido
+            nome,
+            login,
+            senha,
+            email,
+            email_verificado: true,
+            codigo_verificacao: codigo
           })
         });
 
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data?.ok || !data?.pedido_id) {
-          setStatusPix(
-            data?.erro || data?.message || `Falha ao gerar Pix (HTTP ${resp.status}).`,
-            "erro"
-          );
+        const criada = await insertResp.json().catch(() => []);
+        if (!insertResp.ok) {
+          if (btnConfirmar) btnConfirmar.disabled = false;
+          msg.className = "pix-status-msg erro";
+          msg.textContent = criada?.message || "Não foi possível criar a conta no site.";
           return;
         }
-
-        pedidoPixAtual = data;
-        document.getElementById("pix-plano-nome").textContent = data.plano_nome || codigoPlano;
-        document.getElementById("pix-plano-valor").textContent =
-          `R$ ${Number(data.valor || 0).toFixed(2).replace(".", ",")} (${data.dias_acesso || ""} dias)`;
-
-        if (copiaEl) copiaEl.value = data.qr_code || "";
-        if (data.qr_code_base64 && qrImg && qrWrap) {
-          qrImg.src = `data:image/png;base64,${data.qr_code_base64}`;
-          qrWrap.style.display = "flex";
-        }
-
-        setStatusPix("Pix gerado! Pague dentro do prazo e aguarde a confirmação automática.", "");
-
-        if (data.expira_em) {
-          atualizarCronometroVisual(data.expira_em);
-          intervalCronometro = setInterval(() => {
-            atualizarCronometroVisual(data.expira_em);
-          }, 1000);
-        }
-
-        intervalConsultaPix = setInterval(() => {
-          verificarStatusPix(false);
-        }, 4000);
-      } catch (err) {
-        setStatusPix("Erro de rede ao criar cobrança Pix.", "erro");
-      }
-    }
-
-    async function verificarStatusPix(manual = false) {
-      if (!pedidoPixAtual?.pedido_id || pagamentoAprovadoAtual) return;
-
-      if (manual) {
-        setStatusPix("Consultando status do pagamento no Mercado Pago...", "");
-      }
-
-      try {
-        const resp = await fetch(`${SUPABASE_URL}/functions/v1/consultar-pix-mp`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          },
-          body: JSON.stringify({ pedido_id: pedidoPixAtual.pedido_id })
-        });
-
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data?.ok) {
-          if (manual) setStatusPix(data?.erro || "Erro ao consultar pagamento.", "erro");
-          return;
-        }
-
-        if (data.cadastro_concluido) {
-          limparTimersPix();
-          setStatusPix("Este pagamento já teve o cadastro do programa concluído anteriormente.", "ok");
-          return;
-        }
-
-        if (data.status === "approved") {
-          liberarFormularioCadastro();
-          return;
-        }
-
-        if (data.status === "expirado" || data.status === "cancelled") {
-          marcarPixComoExpirado();
-          return;
-        }
-
-        if (manual) {
-          setStatusPix(`Pagamento ainda pendente (status: ${data.status}). Assim que aprovar, o formulário abre aqui.`, "");
-        }
-      } catch (err) {
-        if (manual) setStatusPix("Falha temporária ao consultar pagamento.", "erro");
-      }
-    }
-
-    async function copiarCodigoPix() {
-      const copiaEl = document.getElementById("pix-copia-cola");
-      if (!copiaEl || !copiaEl.value) return;
-      try {
-        await navigator.clipboard.writeText(copiaEl.value);
-        setStatusPix("Código Pix copiado para a área de transferência!", "ok");
-      } catch (e) {
-        copiaEl.select();
-        document.execCommand("copy");
-        setStatusPix("Código Pix copiado!", "ok");
-      }
-    }
-
-    async function enviarCadastroPix(event) {
-      event.preventDefault();
-      if (!pagamentoAprovadoAtual || !pedidoPixAtual?.pedido_id) {
-        setStatusPix("O pagamento precisa estar aprovado para concluir o cadastro do programa.", "erro");
-        return;
-      }
-
-      const donoResponsavel = document.getElementById("cad-nome").value.trim();
-      const login = document.getElementById("cad-login").value.trim();
-      const senha = document.getElementById("cad-senha").value;
-      const servidor = document.getElementById("cad-servidor").value.trim();
-      const btnSubmit = document.getElementById("btn-concluir-cadastro");
-
-      if (!donoResponsavel || !login || !senha || !servidor) {
-        setStatusPix("Preencha Dono Responsável, Login do Programa, Senha do Programa e Nome do Servidor.", "erro");
-        return;
-      }
-
-      btnSubmit.disabled = true;
-      setStatusPix("Salvando acesso do programa e ativando servidor...", "");
-
-      try {
-        const resp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/concluir_cadastro_pix`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          },
-          body: JSON.stringify({
-            p_pedido_id: pedidoPixAtual.pedido_id,
-            p_dono_responsavel: donoResponsavel,
-            p_login: login,
-            p_senha: senha,
-            p_servidor: servidor
-          })
-        });
-
-        const resultado = await resp.json().catch(() => ({}));
-        if (!resp.ok || resultado?.ok === false) {
-          btnSubmit.disabled = false;
-          setStatusPix(resultado?.erro || resultado?.message || "Erro ao concluir cadastro do programa.", "erro");
-          return;
-        }
-
-        document.getElementById("pix-cadastro-form").classList.remove("visivel");
-        setStatusPix("Acesso do programa ativado e servidor registrado com sucesso!", "ok");
-
-        if (usuarioSiteLogado?.email) {
-          dispararEmailSupabase({
-            tipo: "confirmacao_compra",
-            email: usuarioSiteLogado.email,
-            login_site: usuarioSiteLogado.login,
-            login_programa: login,
-            servidor,
-            plano: pedidoPixAtual?.plano_nome || "Plano ScanP4jÉ",
-            valor: pedidoPixAtual?.valor || 0
-          });
-        }
-
-        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(login);
-        atualizarInterfaceConta();
-        sincronizarServidoresAtivosSupabase();
-      } catch (err) {
-        btnSubmit.disabled = false;
-        setStatusPix("Erro de rede ao enviar o cadastro do programa.", "erro");
-      }
-    }
-
-// ==================== PARTE 4 ====================
-    atualizarInterfaceConta();
-    renderizarScansFeitos();
-    sincronizarRegistrosSupabase();
-    sincronizarServidoresAtivosSupabase();
-// ==================== FIM PARTE 4 ====================
-  </script>
-</body>
-</html>
-<!-- ==================== FIM PARTE 3 ==================== -->
-<!-- ==================== PARTE 4 ==================== -->
+<!-- ==================== FIM PARTE 3 ==================== --><!-- ==================== PARTE 4 ==================== -->
         cadastroPendenteVerificacao = null;
         if (btnConfirmar) btnConfirmar.disabled = false;
         if (inputCod) inputCod.value = "";
