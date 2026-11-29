@@ -2369,12 +2369,18 @@
       limparTimersPix();
       const pagArea = document.getElementById("pix-pagamento-area");
       const formCad = document.getElementById("pix-cadastro-form");
+      const btnSubmit = document.getElementById("btn-concluir-cadastro");
       if (pagArea) pagArea.style.display = "none";
-      if (formCad) formCad.classList.add("visivel");
+      if (formCad) {
+        formCad.classList.add("visivel");
+      }
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+      }
 
       if (usuarioSiteLogado) {
         const cadNome = document.getElementById("cad-nome");
-        if (cadNome && !cadNome.value) cadNome.value = usuarioSiteLogado.nome || "";
+        if (cadNome && !cadNome.value.trim()) cadNome.value = usuarioSiteLogado.nome || "";
       }
 
       setStatusPix("Pagamento Pix aprovado! Cadastre o login, senha e servidor do programa.", "ok");
@@ -2401,11 +2407,15 @@
       const copiaEl = document.getElementById("pix-copia-cola");
       const pagArea = document.getElementById("pix-pagamento-area");
       const formCad = document.getElementById("pix-cadastro-form");
+      const btnSubmit = document.getElementById("btn-concluir-cadastro");
       const cronEl = document.getElementById("pix-cronometro");
 
       if (formCad) {
         formCad.classList.remove("visivel");
         formCad.reset();
+      }
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
       }
       if (pagArea) pagArea.style.display = "block";
       if (qrWrap) qrWrap.style.display = "none";
@@ -2558,7 +2568,7 @@
         return;
       }
 
-      btnSubmit.disabled = true;
+      if (btnSubmit) btnSubmit.disabled = true;
       setStatusPix("Salvando acesso do programa e ativando servidor...", "");
 
       try {
@@ -2580,12 +2590,12 @@
 
         const resultado = await resp.json().catch(() => ({}));
         if (!resp.ok || resultado?.ok === false) {
-          btnSubmit.disabled = false;
+          if (btnSubmit) btnSubmit.disabled = false;
           setStatusPix(resultado?.erro || resultado?.message || "Erro ao concluir cadastro do programa.", "erro");
           return;
         }
 
-        document.getElementById("pix-cadastro-form").classList.remove("visivel");
+        document.getElementById("pix-cadastro-form")?.classList.remove("visivel");
         setStatusPix("Acesso do programa ativado e servidor registrado com sucesso!", "ok");
 
         if (usuarioSiteLogado?.email) {
@@ -2604,7 +2614,7 @@
         atualizarInterfaceConta();
         sincronizarServidoresAtivosSupabase();
       } catch (err) {
-        btnSubmit.disabled = false;
+        if (btnSubmit) btnSubmit.disabled = false;
         setStatusPix("Erro de rede ao enviar o cadastro do programa.", "erro");
       }
     }
