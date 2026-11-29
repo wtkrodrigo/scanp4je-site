@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScanP4jÉ v1.1.6 — Scanner de Cheater, Hack e Demo CS 1.6</title>
+  <title id="meta-title">ScanP4jÉ v1.1.6 — Scanner de Cheater, Hack e Demo CS 1.6</title>
   <meta
+    id="meta-description"
     name="description"
     content="ScanP4jÉ v1.1.6 para Counter-Strike 1.6. Scanner para pegar cheater, hack, aimbot, wallhack, speed hack, macro e análise de demo. Veja banidos, servidores ativos e scans feitos."
   />
@@ -1214,7 +1215,7 @@
       <div id="aba-inicio" class="tab-pane ativa">
         <section class="hero" id="inicio">
           <div>
-            <div class="status-pill">ScanP4jÉ v1.1.6 • Scanner de Cheater e Demo • Atualização Semanal</div>
+            <div id="hero-status-pill" class="status-pill">ScanP4jÉ v1.1.6 • Scanner de Cheater e Demo • Atualização Semanal</div>
             <h1>
               Scanner de Cheater e Demo
               <span>Pegue Cheater, Hack e Demo no CS 1.6</span>
@@ -1227,7 +1228,7 @@
               <strong>demo</strong> com abertura direta no CS 1.6.
             </p>
             <div class="cta-row">
-              <button type="button" class="btn-neon" onclick="selecionarAba('aba-download')">
+              <button id="btn-hero-download" type="button" class="btn-neon" onclick="selecionarAba('aba-download')">
                 Download ScanP4jÉ v1.1.6
               </button>
               <a class="btn-ghost" href="#planos">Planos</a>
@@ -1239,12 +1240,12 @@
             <div class="program-box">
               <div class="program-box-top">
                 <span>scanpaje.exe // login</span>
-                <span>v1.1.6</span>
+                <span id="login-box-versao">v1.1.6</span>
               </div>
               <div class="program-box-img">
                 <img src="login.png" alt="Tela de login do programa ScanP4jÉ v1.1.6" />
               </div>
-              <p class="program-box-caption">
+              <p id="login-box-legenda" class="program-box-caption">
                 Tela de início e login do ScanP4jÉ v1.1.6.
               </p>
             </div>
@@ -1427,13 +1428,14 @@
           <div class="download-hero-box">
             <div>
               <div class="status-pill" style="margin-bottom: 10px;">Versão Oficial • Atualização Semanal</div>
-              <h2>Download ScanP4jÉ v1.1.6</h2>
+              <h2 id="download-titulo-versao">Download ScanP4jÉ v1.1.6</h2>
               <p>
                 Baixe a versão mais recente do executável oficial para Windows, faça login com o acesso ativado no seu plano e inicie o scan de cheaters, hacks e demos no CS 1.6.
               </p>
             </div>
             <div class="cta-row">
               <a
+                id="btn-download-release"
                 class="btn-neon"
                 href="https://github.com/wtkrodrigo/scanpaje-releases/releases/latest"
                 target="_blank"
@@ -1482,7 +1484,7 @@
         <section class="section" id="prints">
           <div class="section-head">
             <h2>Prints do Programa</h2>
-            <p>Telas reais do ScanP4jÉ v1.1.6 sem recorte forçado.</p>
+            <p id="prints-subtitulo">Telas reais do ScanP4jÉ v1.1.6 sem recorte forçado.</p>
           </div>
           <div class="gallery">
             <div class="shot">
@@ -1491,7 +1493,7 @@
               </div>
               <div class="shot-txt">
                 <h3>Início e Login</h3>
-                <p>Acesso inicial com versão v1.1.6.</p>
+                <p id="print-login-desc">Acesso inicial com versão v1.1.6.</p>
               </div>
             </div>
             <div class="shot">
@@ -1534,7 +1536,7 @@
         </section>
       </div>
 
-      <footer>
+      <footer id="rodape-versao">
         ScanP4jÉ v1.1.6 • Scanner de Cheater, Hack e Demo CS 1.6
       </footer>
     </main>
@@ -1678,6 +1680,8 @@
     const ITENS_POR_PAGINA = 10;
 
     const WHATSAPP_NUMERO = "5513996261907";
+    const GITHUB_DONO = "wtkrodrigo";
+    const GITHUB_REPO_RELEASES = "scanpaje-releases";
     const SUPABASE_URL = "https://zigschgnvfcqkozstdmi.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
 
@@ -1686,6 +1690,9 @@
     const TABELA_ACESSOS = "acessos";
     const FONTE_SERVIDORES = "servidores_ativos";
     const COLUNA_SERVIDOR = "servidor";
+
+    let versaoAtualSite = "v1.1.6";
+    let urlDownloadAtual = `https://github.com/${GITHUB_DONO}/${GITHUB_REPO_RELEASES}/releases/latest`;
 
     let todosBanidosDetectados = [];
     let todosScansFeitos = [];
@@ -1702,6 +1709,120 @@
     let intervalConsultaPix = null;
     let pagamentoAprovadoAtual = false;
     let cadastroPendenteVerificacao = null;
+
+    function aplicarVersaoNaPagina(versaoTag, urlExe) {
+      const limpa = String(versaoTag || "").trim();
+      if (!limpa) return;
+
+      const versaoFormatada = limpa.toLowerCase().startsWith("v")
+        ? `v${limpa.slice(1)}`
+        : `v${limpa}`;
+      const versaoMaiuscula = versaoFormatada.toUpperCase();
+
+      versaoAtualSite = versaoFormatada;
+      if (urlExe && String(urlExe).trim()) {
+        urlDownloadAtual = String(urlExe).trim();
+      } else {
+        urlDownloadAtual = `https://github.com/${GITHUB_DONO}/${GITHUB_REPO_RELEASES}/releases/latest`;
+      }
+
+      document.title = `ScanP4jÉ ${versaoFormatada} — Scanner de Cheater, Hack e Demo CS 1.6`;
+
+      const metaDesc = document.getElementById("meta-description");
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          "content",
+          `ScanP4jÉ ${versaoFormatada} para Counter-Strike 1.6. Scanner para pegar cheater, hack, aimbot, wallhack, speed hack, macro e análise de demo. Veja banidos, servidores ativos e scans feitos.`
+        );
+      }
+
+      const heroPill = document.getElementById("hero-status-pill");
+      if (heroPill) {
+        heroPill.textContent = `ScanP4jÉ ${versaoFormatada} • Scanner de Cheater e Demo • Atualização Semanal`;
+      }
+
+      const btnHeroDownload = document.getElementById("btn-hero-download");
+      if (btnHeroDownload) {
+        btnHeroDownload.textContent = `Download ScanP4jÉ ${versaoFormatada}`;
+      }
+
+      const loginVersao = document.getElementById("login-box-versao");
+      if (loginVersao) {
+        loginVersao.textContent = versaoFormatada;
+      }
+
+      const loginLegenda = document.getElementById("login-box-legenda");
+      if (loginLegenda) {
+        loginLegenda.textContent = `Tela de início e login do ScanP4jÉ ${versaoFormatada}.`;
+      }
+
+      const downloadTitulo = document.getElementById("download-titulo-versao");
+      if (downloadTitulo) {
+        downloadTitulo.textContent = `Download ScanP4jÉ ${versaoFormatada}`;
+      }
+
+      const btnDownloadRelease = document.getElementById("btn-download-release");
+      if (btnDownloadRelease) {
+        btnDownloadRelease.textContent = `Baixar ScanP4jÉ ${versaoMaiuscula} Agora`;
+        btnDownloadRelease.href = urlDownloadAtual;
+      }
+
+      const printsSubtitulo = document.getElementById("prints-subtitulo");
+      if (printsSubtitulo) {
+        printsSubtitulo.textContent = `Telas reais do ScanP4jÉ ${versaoFormatada} sem recorte forçado.`;
+      }
+
+      const printLoginDesc = document.getElementById("print-login-desc");
+      if (printLoginDesc) {
+        printLoginDesc.textContent = `Acesso inicial com versão ${versaoFormatada}.`;
+      }
+
+      const rodapeVersao = document.getElementById("rodape-versao");
+      if (rodapeVersao) {
+        rodapeVersao.textContent = `ScanP4jÉ ${versaoFormatada} • Scanner de Cheater, Hack e Demo CS 1.6`;
+      }
+
+      const btnWpp = document.getElementById("btn-whatsapp-flutuante");
+      if (btnWpp) {
+        const msgWpp = `Olá! Vim pelo site do ScanP4jÉ ${versaoFormatada} e gostaria de tirar uma dúvida sobre os planos.`;
+        btnWpp.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msgWpp)}`;
+      }
+    }
+
+    async function sincronizarUltimaReleaseGitHub() {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_DONO}/${GITHUB_REPO_RELEASES}/releases/latest`;
+      try {
+        const resp = await fetch(apiUrl, {
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github+json"
+          }
+        });
+        if (!resp.ok) return;
+
+        const release = await resp.json();
+        const tag = release?.tag_name || release?.name || "";
+        const assets = Array.isArray(release?.assets) ? release.assets : [];
+        const assetExe =
+          assets.find((a) => String(a?.name || "").toLowerCase().endsWith(".exe")) ||
+          assets.find((a) => String(a?.name || "").toLowerCase().endsWith(".zip")) ||
+          assets[0];
+
+        const downloadUrl =
+          assetExe?.browser_download_url ||
+          release?.html_url ||
+          `https://github.com/${GITHUB_DONO}/${GITHUB_REPO_RELEASES}/releases/latest`;
+
+        if (tag) {
+          aplicarVersaoNaPagina(tag, downloadUrl);
+        } else if (downloadUrl) {
+          const btnDownloadRelease = document.getElementById("btn-download-release");
+          if (btnDownloadRelease) btnDownloadRelease.href = downloadUrl;
+        }
+      } catch (e) {
+        // Mantém a versão padrão configurada se a API do GitHub não responder
+      }
+    }
 
     function selecionarAba(idAba) {
       document.querySelectorAll(".tab-pane").forEach((painel) => {
@@ -1731,7 +1852,7 @@
 
     function abrirWhatsAppPlano(nomePlano) {
       const extraConta = usuarioSiteLogado ? ` (Site: ${usuarioSiteLogado.login})` : "";
-      const texto = `Olá! Tenho interesse no ${nomePlano}${extraConta} do ScanP4jÉ v1.1.6. Como faço para contratar?`;
+      const texto = `Olá! Tenho interesse no ${nomePlano}${extraConta} do ScanP4jÉ ${versaoAtualSite}. Como faço para contratar?`;
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
       window.open(url, "_blank", "noopener");
     }
@@ -2276,13 +2397,13 @@
           id: "002",
           alvo: "TT - p4JÉ",
           status_scan: "SCAN REALIZADO",
-          deteccao: "Verificação de módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6."
+          deteccao: `Verificação de módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ ${versaoAtualSite}.`
         },
         {
           id: "001",
           alvo: "TT - p4JÉ",
           status_scan: "SCAN REALIZADO",
-          deteccao: "Scan sincronizado com registro salvo no ScanP4jÉ v1.1.6."
+          deteccao: `Scan sincronizado com registro salvo no ScanP4jÉ ${versaoAtualSite}.`
         }
       ];
     }
@@ -2722,6 +2843,7 @@
     }
 
     atualizarInterfaceConta();
+    sincronizarUltimaReleaseGitHub();
     sincronizarServidoresAtivosSupabase();
   </script>
 </body>
