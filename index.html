@@ -28,6 +28,8 @@
       --ok-bg: rgba(2, 132, 199, 0.2);
       --scan-badge: #60a5fa;
       --scan-bg: rgba(37, 99, 235, 0.24);
+      --wpp: #22c55e;
+      --wpp-dark: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,6 +68,8 @@
       display: block;
       opacity: 0.46;
       filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
+      -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 45%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
+      mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 45%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
       animation: siteWolfAnim 6s ease-in-out infinite alternate;
     }
 
@@ -124,7 +128,7 @@
     .container {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px 64px;
+      padding: 0 20px 84px;
     }
 
     .topbar {
@@ -476,6 +480,124 @@
       display: inline-block;
     }
 
+    .promo-banner {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fed7aa;
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.7);
+      transition: 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .plan-card.destaque {
+      border: 1px solid rgba(251, 146, 60, 0.65);
+      box-shadow: 0 12px 34px rgba(234, 88, 12, 0.22);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .plan-card.destaque .plan-tag {
+      color: var(--fire-core);
+    }
+
+    .plan-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .plan-features li {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-wpp-plan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--wpp-dark), var(--wpp));
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-wpp-plan:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
     .btn-detalhe {
       background: rgba(37, 99, 235, 0.22);
       color: #93c5fd;
@@ -579,6 +701,37 @@
       color: var(--muted);
     }
 
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--wpp-dark), var(--wpp));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.65);
+      box-shadow: 0 8px 26px rgba(22, 163, 74, 0.5);
+      transition: 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(34, 197, 94, 0.65);
+    }
+
+    .whatsapp-float svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
     footer {
       margin-top: 48px;
       padding-top: 20px;
@@ -615,6 +768,7 @@
           <a class="nav-link" href="#inicio">Início</a>
           <a class="nav-link" href="#banidos">Banidos</a>
           <a class="nav-link" href="#servidores">Servidores</a>
+          <a class="nav-link" href="#planos">Planos</a>
           <a class="nav-link" href="#scans-feitos">Scans Feitos</a>
           <a class="nav-link" href="#prints">Prints</a>
           <a
@@ -653,6 +807,7 @@
             >
               Download ScanP4jÉ v1.1.6
             </a>
+            <a class="btn-ghost" href="#planos">Planos</a>
             <a class="btn-ghost" href="#banidos">Banidos</a>
             <a class="btn-ghost" href="#scans-feitos">Scans Feitos</a>
           </div>
@@ -710,7 +865,7 @@
 
       <section class="section" id="servidores">
         <div class="section-head">
-          <h2>Servidores</h2>
+          <h2>Servidores ativos em nosso site</h2>
           <p>Servidores com plano ativo sincronizados automaticamente do cadastro (sem dados de login/senha).</p>
         </div>
         <div class="panel-box">
@@ -727,6 +882,79 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="planos">
+        <div class="section-head">
+          <h2>Planos</h2>
+          <p>Escolha seu plano e fale direto no WhatsApp para ativação e pagamento.</p>
+          <span class="promo-banner">Valores promocionais válidos para os 20 primeiros clientes!</span>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div>
+              <span class="plan-tag">Plano Básico • 1 Mês</span>
+              <h3>1 Mês de Acesso</h3>
+              <div class="plan-price">R$ 10 <span>/ 1 mês</span></div>
+              <ul class="plan-features">
+                <li>✔ Scanner normal de Cheater e Hack</li>
+                <li>✔ Scan de Demo (.dem) incluso</li>
+                <li>✔ Relatórios TXT e HTML</li>
+                <li>✔ Duração de 1 mês</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn-wpp-plan"
+              onclick="abrirWhatsAppPlano('Plano Básico - 1 Mês (R$ 10,00)')"
+            >
+              Contratar no WhatsApp
+            </button>
+          </div>
+
+          <div class="plan-card destaque">
+            <div>
+              <span class="plan-tag">Plano Médio • 2 Meses</span>
+              <h3>2 Meses de Acesso</h3>
+              <div class="plan-price">R$ 15 <span>/ 2 meses</span></div>
+              <ul class="plan-features">
+                <li>✔ Scanner normal de Cheater e Hack</li>
+                <li>✔ Scan de Demo (.dem) incluso</li>
+                <li>✔ Relatórios TXT e HTML</li>
+                <li>✔ Duração de 2 meses</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn-wpp-plan"
+              onclick="abrirWhatsAppPlano('Plano Médio - 2 Meses (R$ 15,00)')"
+            >
+              Contratar no WhatsApp
+            </button>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <span class="plan-tag">Plano 3 Meses</span>
+              <h3>3 Meses de Acesso</h3>
+              <div class="plan-price">R$ 25 <span>/ 3 meses</span></div>
+              <ul class="plan-features">
+                <li>✔ Scanner normal de Cheater e Hack</li>
+                <li>✔ Scan de Demo (.dem) incluso</li>
+                <li>✔ Relatórios TXT e HTML</li>
+                <li>✔ Duração de 3 meses</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn-wpp-plan"
+              onclick="abrirWhatsAppPlano('Plano 3 Meses (R$ 25,00)')"
+            >
+              Contratar no WhatsApp
+            </button>
+          </div>
         </div>
       </section>
 
@@ -877,6 +1105,20 @@
     </main>
   </div>
 
+  <a
+    id="btn-whatsapp-flutuante"
+    class="whatsapp-float"
+    href="https://wa.me/5513996261907?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20ScanP4j%C3%89%20v1.1.6%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20planos."
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar no WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.788-1.78a12.74 12.74 0 0 0 6.116 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.416h-.004a10.6 10.6 0 0 1-5.402-1.478l-.388-.23-4.028 1.056 1.076-3.926-.252-.402a10.576 10.576 0 0 1-1.622-5.636c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.506 3.112a10.548 10.548 0 0 1 3.11 7.512c0 5.856-4.764 10.612-10.616 10.612zm5.826-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.504-.16-.718.16-.212.32-.824 1.038-1.01 1.25-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.73-.984-2.368-.258-.622-.522-.538-.718-.548l-.612-.01c-.212 0-.558.08-.85.4-.292.32-1.116 1.09-1.116 2.66s1.142 3.086 1.302 3.298c.16.214 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.46.208 2.01.126.614-.092 1.888-.772 2.154-1.518.266-.744.266-1.382.186-1.516-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
   <script>
     function alternarDetalhe(idLinha, botao) {
       const linha = document.getElementById(idLinha);
@@ -885,15 +1127,20 @@
       botao.textContent = aberta ? "Ocultar detalhes" : "Exibir detalhes";
     }
 
-    const SUPABASE_URL = "";
-    const SUPABASE_ANON_KEY = "";
+    const WHATSAPP_NUMERO = "5513996261907";
 
-    const TABELA_BANIDOS = "banidos";
+    function abrirWhatsAppPlano(nomePlano) {
+      const texto = `Olá! Tenho interesse no ${nomePlano} do ScanP4jÉ v1.1.6 (promoção dos 20 primeiros clientes). Como faço o pagamento para ativar?`;
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
+    }
 
-    const TABELA_SERVIDORES = "clientes";
+    const SUPABASE_URL = "https://zigschgnvfcqkozstdmi.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
+
+    const TABELA_BANIDOS = "scans_banidos";
+    const FONTE_SERVIDORES = "servidores_ativos";
     const COLUNA_SERVIDOR = "servidor";
-    const COLUNA_STATUS_SERVIDOR = "status";
-    const VALOR_ATIVO = "ativo";
 
     function escaparHtml(texto) {
       return String(texto ?? "")
@@ -904,14 +1151,13 @@
     }
 
     async function sincronizarBanidosSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=id,nick,motivo&order=id.desc&limit=100`,
+          `${SUPABASE_URL}/rest/v1/${TABELA_BANIDOS}?select=*&order=id.desc&limit=100`,
           {
             headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
             }
           }
         );
@@ -925,8 +1171,8 @@
             (item) => `
               <tr>
                 <td>#${escaparHtml(item.id ?? "-")}</td>
-                <td>${escaparHtml(item.nick ?? "-")}</td>
-                <td>${escaparHtml(item.motivo ?? "Detecção de cheater/hack")}</td>
+                <td>${escaparHtml(item.nick ?? item.jogador ?? "-")}</td>
+                <td>${escaparHtml(item.motivo ?? item.deteccao ?? "Detecção de cheater/hack")}</td>
                 <td><span class="badge-ban">BANIDO</span></td>
               </tr>
             `
@@ -936,18 +1182,16 @@
     }
 
     async function sincronizarServidoresAtivosSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
       try {
         const url =
-          `${SUPABASE_URL}/rest/v1/${TABELA_SERVIDORES}` +
+          `${SUPABASE_URL}/rest/v1/${encodeURIComponent(FONTE_SERVIDORES)}` +
           `?select=${encodeURIComponent(COLUNA_SERVIDOR)}` +
-          `&${encodeURIComponent(COLUNA_STATUS_SERVIDOR)}=ilike.${encodeURIComponent(VALOR_ATIVO)}` +
           `&order=${encodeURIComponent(COLUNA_SERVIDOR)}.asc`;
 
         const res = await fetch(url, {
           headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
           }
         });
         if (!res.ok) return;
