@@ -1757,9 +1757,10 @@
           },
           body: JSON.stringify(payload)
         });
-        return resp.ok;
+        const data = await resp.json().catch(() => ({}));
+        return { ok: resp.ok && data?.ok !== false, erro: data?.erro || data?.message || "" };
       } catch (e) {
-        return false;
+        return { ok: false, erro: "Falha ao conectar na função de envio de e-mail." };
       }
     }
 
@@ -1774,7 +1775,7 @@
 
       msg.style.display = "block";
       msg.className = "pix-status-msg";
-      msg.textContent = "Verificando login e gerando código de confirmação...";
+      msg.textContent = "Enviando código de verificação para seu e-mail...";
       btn.disabled = true;
 
       try {
@@ -1796,8 +1797,7 @@
         }
 
         const codigo = gerarCodigoSeisDigitos();
-
-        await dispararEmailSupabase({
+        const envioEmail = await dispararEmailSupabase({
           tipo: "verificacao_email",
           email,
           login,
@@ -1805,15 +1805,20 @@
           codigo
         });
 
+        if (!envioEmail.ok) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = envioEmail.erro || "Não foi possível enviar o código para o e-mail informado.";
+          btn.disabled = false;
+          return;
+        }
+
         const codigoDigitado = prompt(
-          `Confirmar e-mail (${email}):\n` +
-          `Digite o código de 6 dígitos enviado para seu e-mail:\n` +
-          `Código: ${codigo}`
+          `Enviamos um código de 6 dígitos para ${email}.\nDigite o código recebido no seu e-mail para confirmar:`
         );
 
         if (!codigoDigitado || codigoDigitado.trim() !== codigo) {
           msg.className = "pix-status-msg erro";
-          msg.textContent = "Código de confirmação inválido ou cancelado.";
+          msg.textContent = "Código de confirmação incorreto ou cancelado. Verifique seu e-mail e tente novamente.";
           btn.disabled = false;
           return;
         }
@@ -1839,18 +1844,15 @@
         const criada = await insertResp.json().catch(() => []);
         if (!insertResp.ok) {
           msg.className = "pix-status-msg erro";
-          msg.textContent = criada?.message || "Não foi possível criar a conta no site. Verifique se rodou o SQL da tabela usuarios_site.";
+          msg.textContent = criada?.message || "Não foi possível criar a conta no site.";
           btn.disabled = false;
           return;
         }
 
-        usuarioSiteLogado = Array.isArray(criada) && criada[0]
-          ? criada[0]
-          : { nome, login, email, email_verificado: true };
-        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(login);
-        atualizarInterfaceConta();
+        document.getElementById("form-cadastro-conta").reset();
+        document.getElementById("top-login").value = login;
         msg.className = "pix-status-msg ok";
-        msg.textContent = "Conta do site criada e e-mail confirmado! Agora você já pode pagar via Pix.";
+        msg.textContent = "Cadastro criado com sucesso! Acesse sua conta agora.";
         btn.disabled = false;
       } catch (e) {
         msg.className = "pix-status-msg erro";
