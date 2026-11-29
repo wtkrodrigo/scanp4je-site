@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScanP4jÉ — Scan CS 1.6, Scanner de Hacker, Demo e Servidores</title>
+  <meta
+    name="description"
+    content="Scan CS 1.6 e scanner de hacker para Counter-Strike 1.6. Detecta bot/aimbot, speed hack, bunny hop, wallhack e macro, lê demos com abertura direta no CS, aponta trechos para averiguar, exibe histórico de banidos e servidores."
+  />
+  <style>
+    :root {
+      --bg-top: #eef4ff;
+      --bg-bottom: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 45%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Cabeçalho / Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .tag.blue {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: #0b1324;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 600;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .front-preview {
+      background: #0b1220;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid #1e293b;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    .front-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .front-preview img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid #334155;
+    }
+
+    .front-caption {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* Seções */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Cards de recursos */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: #1e293b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Galeria de prints */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .shot-body {
+      padding: 14px 16px;
+    }
+
+    .shot-body h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .shot-body p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tabelas */
+    .table-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      color: #334155;
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+
+    .badge-ban {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .badge-clean {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .notice {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO / VISÃO DE FRENTE -->
+    <header class="hero">
+      <div>
+        <div class="tags">
+          <span class="tag">SCAN CS 1.6</span>
+          <span class="tag blue">ATUALIZAÇÃO SEMANAL</span>
+          <span class="tag">2026 • PRONTO PARA 2027</span>
+        </div>
+        <h1>ScanP4jÉ — Scanner de Hacker, Demos e Servidores para CS 1.6</h1>
+        <p>
+          Faça scan completo de Counter-Strike 1.6 para detectar <strong>bot/aimbot</strong>,
+          <strong>speed hack</strong>, <strong>bunny hop</strong>, <strong>wallhack</strong> e <strong>macro</strong>.
+          Leia demos, abra direto no CS, veja os trechos que precisam de averiguação e consulte nicks,
+          banidos e servidores verificados.
+        </p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://github.com/wtkrodrigo/scanpaje-releases/releases" target="_blank" rel="noopener">
+            Baixar ScanP4jÉ
+          </a>
+          <a class="btn-secondary" href="#galeria">Ver Prints do Programa</a>
+          <a class="btn-secondary" href="#nicks-banidos">Nicks e Banidos</a>
+          <a class="btn-secondary" href="#servidores">Scan de Servidores</a>
+        </div>
+      </div>
+
+      <div class="front-preview">
+        <div class="front-preview-top">
+          <span><strong>scanpaje.exe</strong> • Visão de Frente</span>
+          <span>Atualização Semanal</span>
+        </div>
+        <!-- Troque 'frente-programa.png' pelo nome da sua foto enviada ao repositório -->
+        <img src="frente-programa.png" alt="Tela de frente do ScanP4jÉ para CS 1.6" />
+        <p class="front-caption">
+          Visual de frente do aplicativo: acesso rápido ao scan, leitura de demos, relatórios e histórico de nicks.
+        </p>
+      </div>
+    </header>
+
+    <!-- DETECÇÕES E ANÁLISE DE DEMO -->
+    <section class="section" id="recursos">
+      <div class="section-header">
+        <h2>O que o ScanP4jÉ detecta e faz</h2>
+        <p>Focado em auditoria rápida e clara para Counter-Strike 1.6, com atualização semanal.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Detecção de Cheats e Macros</h3>
+          <p>
+            Varredura voltada para flagrar sinais de <strong>bot / aimbot</strong>, <strong>speed hack</strong>,
+            <strong>bunny hop</strong> automático, <strong>wallhack</strong> e <strong>macro</strong>.
+          </p>
+          <div class="pill-list">
+            <span class="pill">Bot / Aimbot</span>
+            <span class="pill">Speed Hack</span>
+            <span class="pill">Bunny Hop</span>
+            <span class="pill">Wallhack</span>
+            <span class="pill">Macro</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Leitura de Demo e Abertura no CS</h3>
+          <p>
+            Lê arquivos de demo, permite assistir/conferir o lance abrindo direto no CS e aponta
+            os erros e pontos exatos da demo que precisam de averiguação.
+          </p>
+          <div class="pill-list">
+            <span class="pill">Leitura de Demo</span>
+            <span class="pill">Abre Direto no CS</span>
+            <span class="pill">Pontos de Averiguação</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cenário 2026, 2027 e Atualização Semanal</h3>
+          <p>
+            Alinhado às práticas e padrões comuns de anti-cheat em 2026 e em evolução constante para
+            o cenário de 2027, com pacote de atualização semanal.
+          </p>
+          <div class="pill-list">
+            <span class="pill">Base 2026</span>
+            <span class="pill">Preparado p/ 2027</span>
+            <span class="pill">Atualização Semanal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA DE PRINTS -->
+    <section class="section" id="galeria">
+      <div class="section-header">
+        <h2>Telas e Prints do ScanP4jÉ</h2>
+        <p>
+          Suba as imagens no repositório do GitHub com estes nomes (ou ajuste o <code>src</code>) para mostrar cada parte.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card">
+          <img src="abertura.png" alt="Tela de abertura do ScanP4jÉ" />
+          <div class="shot-body">
+            <h3>Abertura do Programa</h3>
+            <p>Como o ScanP4jÉ abre e apresenta as ferramentas principais.</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <img src="login.png" alt="Tela de login do ScanP4jÉ" />
+          <div class="shot-body">
+            <h3>Tela de Login</h3>
+            <p>Acesso autenticado para conferência e gerenciamento de scans.</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <img src="banidos.png" alt="Tela de nicks e banidos no ScanP4jÉ" />
+          <div class="shot-body">
+            <h3>Lista de Banidos e Nicks</h3>
+            <p>Consulta de quem já foi banido pelo scanner, nicks e status.</p>
+          </div>
+        </div>
+
+        <div class="shot-card">
+          <img src="servidores.png" alt="Verificação e lista de servidores no ScanP4jÉ" />
+          <div class="shot-body">
+            <h3>Scan de Servidores</h3>
+            <p>Nomes dos servidores verificados e acompanhamento de scans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM JÁ USOU HACK / BANIDOS / NICKS -->
+    <section class="section" id="nicks-banidos">
+      <div class="section-header">
+        <h2>Quem já usou hack, banidos e nicks</h2>
+        <p>Acompanhe os registros de nicks, quem já foi banido pelo ScanP4jÉ e quem passou limpo.</p>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Nick</th>
+              <th>Tipo de Detecção</th>
+              <th>Situação</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ExemploHack01</td>
+              <td>Wallhack + Aimbot</td>
+              <td><span class="badge-ban">BANIDO PELO SCANNER</span></td>
+              <td>Flagrado em análise de scan e demo</td>
+            </tr>
+            <tr>
+              <td>ExemploBhopMacro</td>
+              <td>Bunny Hop / Macro</td>
+              <td><span class="badge-ban">BANIDO PELO SCANNER</span></td>
+              <td>Padrão irregular apontado para averiguação</td>
+            </tr>
+            <tr>
+              <td>ExemploPlayerLimpo</td>
+              <td>Nenhuma detecção</td>
+              <td><span class="badge-clean">NÃO BANIDO / LIMPO</span></td>
+              <td>Verificado sem irregularidades no scan</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notice">
+          Dica: você pode editar esta tabela direto no GitHub para incluir os nicks reais registrados no seu histórico.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCAN DE SERVIDORES -->
+    <section class="section" id="servidores">
+      <div class="section-header">
+        <h2>Scan de Servidores</h2>
+        <p>Confira os servidores com verificação de scan e seus nomes cadastrados.</p>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome do Servidor</th>
+              <th>Modo / Foco</th>
+              <th>Status de Scan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Servidor CS 1.6 — Exemplo #01</td>
+              <td>Público / Competitivo</td>
+              <td><span class="badge-clean">SCAN ATIVO</span></td>
+            </tr>
+            <tr>
+              <td>Servidor CS 1.6 — Exemplo #02</td>
+              <td>Treino / Mix</td>
+              <td><span class="badge-clean">VERIFICADO</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="notice">
+          Substitua os nomes de exemplo pelos servidores reais que você monitora ou audita com o ScanP4jÉ.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      ScanP4jÉ • Scanner de Hacker, Análise de Demo e Servidores para Counter-Strike 1.6
+    </footer>
+  </div>
+</body>
+</html>
