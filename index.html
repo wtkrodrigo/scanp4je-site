@@ -1357,7 +1357,7 @@
         </div>
       </section>
 <!-- ==================== FIM PARTE 2 ==================== -->
-      <!-- ==================== PARTE 3 ==================== -->
+<!-- ==================== PARTE 3 ==================== -->
       <!-- SCANS FEITOS -->
       <section class="section" id="scans-feitos">
         <div class="section-head">
@@ -1471,32 +1471,32 @@
     </main>
   </div>
 
-  <!-- MODAL DE CADASTRO E RECUPERAÇÃO DE SENHA -->
+  <!-- MODAL DE CADASTRO E RECUPERAÇÃO DE CONTA DO SITE -->
   <div id="conta-modal-backdrop" class="pix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="conta-modal-titulo">
     <div class="pix-modal">
       <div class="pix-modal-head">
-        <h3 id="conta-modal-titulo">Criar Conta</h3>
+        <h3 id="conta-modal-titulo">Criar Conta no Site</h3>
         <button type="button" class="pix-close-btn" onclick="fecharModalConta()">✕</button>
       </div>
 
       <form id="form-cadastro-conta" onsubmit="cadastrarNovaConta(event)">
         <label class="pix-label" for="reg-nome">Seu Nome</label>
-        <input id="reg-nome" class="pix-input" type="text" required placeholder="Nome completo ou apelido" />
+        <input id="reg-nome" class="pix-input" type="text" required placeholder="Seu nome" />
 
-        <label class="pix-label" for="reg-login">Login</label>
-        <input id="reg-login" class="pix-input" type="text" required placeholder="Escolha seu login" />
+        <label class="pix-label" for="reg-login">Login do Site</label>
+        <input id="reg-login" class="pix-input" type="text" required placeholder="Escolha seu login no site" />
 
-        <label class="pix-label" for="reg-email">E-mail (para recuperar senha)</label>
+        <label class="pix-label" for="reg-email">E-mail (para confirmar e recuperar senha)</label>
         <input id="reg-email" class="pix-input" type="email" required placeholder="seu@email.com" />
 
-        <label class="pix-label" for="reg-senha">Senha</label>
+        <label class="pix-label" for="reg-senha">Senha do Site</label>
         <input id="reg-senha" class="pix-input" type="password" required placeholder="Crie uma senha" />
 
-        <button type="submit" id="btn-enviar-cadastro" class="pix-btn-confirm">Criar conta</button>
+        <button type="submit" id="btn-enviar-cadastro" class="pix-btn-confirm">Criar conta no site</button>
       </form>
 
       <form id="form-recuperar-conta" style="display: none;" onsubmit="recuperarSenhaPorEmail(event)">
-        <label class="pix-label" for="rec-email">E-mail cadastrado na conta</label>
+        <label class="pix-label" for="rec-email">E-mail cadastrado no site</label>
         <input id="rec-email" class="pix-input" type="email" required placeholder="Digite seu e-mail" />
 
         <button type="submit" class="pix-btn-confirm">Buscar dados da conta</button>
@@ -1506,7 +1506,7 @@
     </div>
   </div>
 
-  <!-- MODAL PIX + CADASTRO AUTOMÁTICO -->
+  <!-- MODAL PIX + CADASTRO DO PROGRAMA APÓS APROVAÇÃO -->
   <div id="pix-modal-backdrop" class="pix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pix-modal-titulo">
     <div class="pix-modal">
       <div class="pix-modal-head">
@@ -1543,17 +1543,17 @@
 
       <form id="pix-cadastro-form" class="cadastro-box" onsubmit="enviarCadastroPix(event)">
         <h4 style="color: var(--clean-badge); margin-bottom: 8px; font-size: 15px;">
-          Pagamento aprovado! Preencha seus dados de acesso:
+          Pix aprovado! Cadastre o acesso do programa e servidor:
         </h4>
 
         <label class="pix-label" for="cad-nome">Dono Responsável</label>
         <input id="cad-nome" class="pix-input" type="text" required placeholder="Nome do responsável" />
 
-        <label class="pix-label" for="cad-login">Login</label>
-        <input id="cad-login" class="pix-input" type="text" required placeholder="Seu login de acesso" />
+        <label class="pix-label" for="cad-login">Login do Programa</label>
+        <input id="cad-login" class="pix-input" type="text" required placeholder="Login para entrar no programa" />
 
-        <label class="pix-label" for="cad-senha">Senha</label>
-        <input id="cad-senha" class="pix-input" type="password" required placeholder="Sua senha" />
+        <label class="pix-label" for="cad-senha">Senha do Programa</label>
+        <input id="cad-senha" class="pix-input" type="password" required placeholder="Senha para entrar no programa" />
 
         <label class="pix-label" for="cad-servidor">Nome do Servidor (obrigatório)</label>
         <input id="cad-servidor" class="pix-input" type="text" required placeholder="Ex: Meu Servidor CS 1.6 #01" />
@@ -1586,6 +1586,7 @@
     const SUPABASE_URL = "https://zigschgnvfcqkozstdmi.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Cdw3S_kXzm7Wxf-PGr96Q_pHEM7rZy";
 
+    const TABELA_USUARIOS_SITE = "usuarios_site";
     const TABELA_BANIDOS = "scans_banidos";
     const TABELA_ACESSOS = "acessos";
     const FONTE_SERVIDORES = "servidores_ativos";
@@ -1596,14 +1597,15 @@
     let paginaBanidosAtual = 1;
     let paginaScansAtual = 1;
 
-    let usuarioLogado = null;
+    let usuarioSiteLogado = null;
+    let acessoProgramaVinculado = null;
     let pedidoPixAtual = null;
     let intervalCronometro = null;
     let intervalConsultaPix = null;
     let pagamentoAprovadoAtual = false;
 
     function abrirWhatsAppPlano(nomePlano) {
-      const extraConta = usuarioLogado ? ` (Conta: ${usuarioLogado.login})` : "";
+      const extraConta = usuarioSiteLogado ? ` (Site: ${usuarioSiteLogado.login})` : "";
       const texto = `Olá! Tenho interesse no ${nomePlano}${extraConta} do ScanP4jÉ v1.1.6. Como faço para contratar?`;
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
       window.open(url, "_blank", "noopener");
@@ -1617,12 +1619,32 @@
         .replace(/"/g, "&quot;");
     }
 
+    async function buscarAcessoProgramaPorLogin(loginBusca) {
+      if (!loginBusca) return null;
+      try {
+        const url =
+          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}` +
+          `?login=eq.${encodeURIComponent(loginBusca)}` +
+          `&select=login,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
+        const resp = await fetch(url, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        const linhas = await resp.json().catch(() => []);
+        return resp.ok && Array.isArray(linhas) && linhas.length > 0 ? linhas[0] : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function atualizarInterfaceConta() {
       const formLogin = document.getElementById("form-login-topo");
       const sessaoBox = document.getElementById("sessao-logada-topo");
       const banner = document.getElementById("plano-ativo-banner");
 
-      if (!usuarioLogado) {
+      if (!usuarioSiteLogado) {
         if (formLogin) formLogin.style.display = "flex";
         if (sessaoBox) sessaoBox.style.display = "none";
         if (banner) banner.classList.remove("visivel");
@@ -1633,19 +1655,21 @@
       if (sessaoBox) sessaoBox.style.display = "flex";
       if (banner) banner.classList.add("visivel");
 
-      document.getElementById("sessao-login-nome").textContent = usuarioLogado.login;
+      document.getElementById("sessao-login-nome").textContent = usuarioSiteLogado.login;
 
-      const estaAtivo = Boolean(usuarioLogado.ativo);
+      const prog = acessoProgramaVinculado;
+      const estaAtivo = Boolean(prog && prog.ativo);
       const badge = document.getElementById("sessao-plano-badge");
-      badge.textContent = estaAtivo ? "PLANO ATIVO" : "INATIVO";
+      badge.textContent = estaAtivo ? "PROGRAMA ATIVO" : "SEM PLANO NO PROGRAMA";
       badge.className = estaAtivo ? "badge-clean" : "badge-ban";
 
       document.getElementById("info-contrato-plano").textContent =
-        usuarioLogado.contrato_plano || "Sem plano definido";
+        prog?.contrato_plano || "Conta do site (sem plano ativo no programa)";
       document.getElementById("info-servidor-conta").textContent =
-        usuarioLogado.servidor ? `• Servidor: ${usuarioLogado.servidor}` : "";
-      document.getElementById("info-validade-conta").textContent =
-        `Início: ${usuarioLogado.data_inicio || "-"} • Expira: ${usuarioLogado.data_expiracao || "-"}`;
+        prog?.servidor ? `• Servidor: ${prog.servidor}` : "";
+      document.getElementById("info-validade-conta").textContent = prog
+        ? `Início: ${prog.data_inicio || "-"} • Expira: ${prog.data_expiracao || "-"}`
+        : "Pague um plano via Pix para cadastrar seu login/senha do programa.";
     }
 
     async function fazerLoginTopo(event) {
@@ -1657,10 +1681,10 @@
 
       try {
         const url =
-          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}` +
+          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}` +
           `?login=eq.${encodeURIComponent(loginInput)}` +
           `&senha=eq.${encodeURIComponent(senhaInput)}` +
-          `&select=login,senha,email,servidor,dono_responsavel,contrato_plano,data_inicio,data_expiracao,ativo&limit=1`;
+          `&select=id,nome,login,email,email_verificado&limit=1`;
 
         const resp = await fetch(url, {
           headers: {
@@ -1671,20 +1695,22 @@
 
         const linhas = await resp.json().catch(() => []);
         if (!resp.ok || !Array.isArray(linhas) || linhas.length === 0) {
-          erroEl.textContent = "Login ou senha inválidos.";
+          erroEl.textContent = "Login ou senha do site inválidos.";
           return;
         }
 
-        usuarioLogado = linhas[0];
+        usuarioSiteLogado = linhas[0];
+        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(usuarioSiteLogado.login);
         erroEl.textContent = "";
         atualizarInterfaceConta();
       } catch (e) {
-        erroEl.textContent = "Erro ao consultar conta.";
+        erroEl.textContent = "Erro ao consultar conta do site.";
       }
     }
 
     function sairContaTopo() {
-      usuarioLogado = null;
+      usuarioSiteLogado = null;
+      acessoProgramaVinculado = null;
       document.getElementById("form-login-topo").reset();
       atualizarInterfaceConta();
     }
@@ -1700,11 +1726,11 @@
       msg.textContent = "";
 
       if (modo === "recuperar") {
-        titulo.textContent = "Recuperar Acesso pelo E-mail";
+        titulo.textContent = "Recuperar Conta do Site pelo E-mail";
         formCad.style.display = "none";
         formRec.style.display = "block";
       } else {
-        titulo.textContent = "Cadastrar Nova Conta";
+        titulo.textContent = "Criar Conta no Site";
         formRec.style.display = "none";
         formCad.style.display = "block";
       }
@@ -1714,6 +1740,27 @@
 
     function fecharModalConta() {
       document.getElementById("conta-modal-backdrop")?.classList.remove("aberto");
+    }
+
+    function gerarCodigoSeisDigitos() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    async function dispararEmailSupabase(payload) {
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/functions/v1/enviar-email-conta`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          },
+          body: JSON.stringify(payload)
+        });
+        return resp.ok;
+      } catch (e) {
+        return false;
+      }
     }
 
     async function cadastrarNovaConta(event) {
@@ -1727,12 +1774,12 @@
 
       msg.style.display = "block";
       msg.className = "pix-status-msg";
-      msg.textContent = "Verificando e criando conta...";
+      msg.textContent = "Verificando login e gerando código de confirmação...";
       btn.disabled = true;
 
       try {
         const checkResp = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}?login=eq.${encodeURIComponent(login)}&select=login&limit=1`,
+          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}?login=eq.${encodeURIComponent(login)}&select=login&limit=1`,
           {
             headers: {
               apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -1743,12 +1790,35 @@
         const existentes = await checkResp.json().catch(() => []);
         if (Array.isArray(existentes) && existentes.length > 0) {
           msg.className = "pix-status-msg erro";
-          msg.textContent = "Esse login já está em uso. Escolha outro.";
+          msg.textContent = "Esse login do site já está em uso. Escolha outro.";
           btn.disabled = false;
           return;
         }
 
-        const insertResp = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}`, {
+        const codigo = gerarCodigoSeisDigitos();
+
+        await dispararEmailSupabase({
+          tipo: "verificacao_email",
+          email,
+          login,
+          nome,
+          codigo
+        });
+
+        const codigoDigitado = prompt(
+          `Confirmar e-mail (${email}):\n` +
+          `Digite o código de 6 dígitos enviado para seu e-mail:\n` +
+          `Código: ${codigo}`
+        );
+
+        if (!codigoDigitado || codigoDigitado.trim() !== codigo) {
+          msg.className = "pix-status-msg erro";
+          msg.textContent = "Código de confirmação inválido ou cancelado.";
+          btn.disabled = false;
+          return;
+        }
+
+        const insertResp = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1757,34 +1827,34 @@
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
           },
           body: JSON.stringify({
+            nome,
             login,
             senha,
             email,
-            dono_responsavel: nome,
-            contrato_plano: "Sem plano ativo",
-            ativo: false
+            email_verificado: true,
+            codigo_verificacao: codigo
           })
         });
 
         const criada = await insertResp.json().catch(() => []);
         if (!insertResp.ok) {
           msg.className = "pix-status-msg erro";
-          msg.textContent = criada?.message || "Não foi possível cadastrar agora. Verifique as permissões da tabela acessos.";
+          msg.textContent = criada?.message || "Não foi possível criar a conta no site. Verifique se rodou o SQL da tabela usuarios_site.";
           btn.disabled = false;
           return;
         }
 
-        const conta = Array.isArray(criada) && criada[0]
+        usuarioSiteLogado = Array.isArray(criada) && criada[0]
           ? criada[0]
-          : { login, email, dono_responsavel: nome, ativo: false, contrato_plano: "Sem plano ativo" };
-        usuarioLogado = conta;
+          : { nome, login, email, email_verificado: true };
+        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(login);
         atualizarInterfaceConta();
         msg.className = "pix-status-msg ok";
-        msg.textContent = "Conta criada com sucesso! Você já está logado e pode pagar via Pix.";
+        msg.textContent = "Conta do site criada e e-mail confirmado! Agora você já pode pagar via Pix.";
         btn.disabled = false;
       } catch (e) {
         msg.className = "pix-status-msg erro";
-        msg.textContent = "Erro de rede ao cadastrar conta.";
+        msg.textContent = "Erro de rede ao cadastrar conta no site.";
         btn.disabled = false;
       }
     }
@@ -1795,11 +1865,11 @@
       const msg = document.getElementById("conta-modal-msg");
       msg.style.display = "block";
       msg.className = "pix-status-msg";
-      msg.textContent = "Buscando conta...";
+      msg.textContent = "Buscando conta do site...";
 
       try {
         const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/${TABELA_ACESSOS}?email=eq.${encodeURIComponent(email)}&select=login,senha,contrato_plano,ativo&limit=1`,
+          `${SUPABASE_URL}/rest/v1/${TABELA_USUARIOS_SITE}?email=eq.${encodeURIComponent(email)}&select=login,senha,nome&limit=1`,
           {
             headers: {
               apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -1810,13 +1880,13 @@
         const dados = await resp.json().catch(() => []);
         if (!resp.ok || !Array.isArray(dados) || dados.length === 0) {
           msg.className = "pix-status-msg erro";
-          msg.textContent = "Nenhuma conta encontrada com esse e-mail.";
+          msg.textContent = "Nenhuma conta do site encontrada com esse e-mail.";
           return;
         }
 
         const acc = dados[0];
         msg.className = "pix-status-msg ok";
-        msg.textContent = `Conta encontrada — Login: ${acc.login} | Senha: ${acc.senha} | Status: ${acc.ativo ? "Ativo" : "Inativo"}`;
+        msg.textContent = `Conta do site encontrada — Login: ${acc.login} | Senha: ${acc.senha}`;
       } catch (e) {
         msg.className = "pix-status-msg erro";
         msg.textContent = "Erro ao buscar recuperação.";
@@ -2207,26 +2277,22 @@
       if (pagArea) pagArea.style.display = "none";
       if (formCad) formCad.classList.add("visivel");
 
-      if (usuarioLogado) {
+      if (usuarioSiteLogado) {
         const cadNome = document.getElementById("cad-nome");
-        const cadLogin = document.getElementById("cad-login");
-        const cadServidor = document.getElementById("cad-servidor");
-        if (cadNome && !cadNome.value) cadNome.value = usuarioLogado.dono_responsavel || "";
-        if (cadLogin && !cadLogin.value) cadLogin.value = usuarioLogado.login || "";
-        if (cadServidor && !cadServidor.value) cadServidor.value = usuarioLogado.servidor || "";
+        if (cadNome && !cadNome.value) cadNome.value = usuarioSiteLogado.nome || "";
       }
 
-      setStatusPix("Pagamento Pix aprovado! Preencha os campos abaixo para concluir seu cadastro.", "ok");
+      setStatusPix("Pagamento Pix aprovado! Cadastre o login, senha e servidor do programa.", "ok");
     }
 
     async function iniciarCompraPix(codigoPlano) {
-      if (!usuarioLogado || !usuarioLogado.login) {
+      if (!usuarioSiteLogado || !usuarioSiteLogado.login) {
         const msgTopo = document.getElementById("top-login-erro");
         if (msgTopo) {
-          msgTopo.textContent = "Faça login ou cadastre-se para pagar com Pix.";
+          msgTopo.textContent = "Faça login no site ou cadastre-se para pagar com Pix.";
         }
         document.getElementById("top-login")?.focus();
-        alert("Para pagar via Pix, faça login na sua conta no topo do site (ou cadastre-se). Se preferir, você pode contratar pelo WhatsApp.");
+        alert("Para pagar via Pix, faça login na sua conta do site no topo (ou cadastre-se). Se preferir, você pode contratar pelo WhatsApp.");
         return;
       }
 
@@ -2261,9 +2327,9 @@
       backdrop.classList.add("aberto");
 
       const emailValido =
-        usuarioLogado.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(usuarioLogado.email.trim())
-          ? usuarioLogado.email.trim()
-          : `${String(usuarioLogado.login).replace(/[^a-zA-Z0-9._-]/g, "") || "cliente"}@scanpaje.com.br`;
+        usuarioSiteLogado.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(usuarioSiteLogado.email.trim())
+          ? usuarioSiteLogado.email.trim()
+          : `${String(usuarioSiteLogado.login).replace(/[^a-zA-Z0-9._-]/g, "") || "cliente"}@scanpaje.com.br`;
 
       try {
         const resp = await fetch(`${SUPABASE_URL}/functions/v1/criar-pix-mp`, {
@@ -2275,7 +2341,7 @@
           },
           body: JSON.stringify({
             plano: codigoPlano,
-            login: usuarioLogado.login,
+            login: usuarioSiteLogado.login,
             email: emailValido,
             payer_email: emailValido
           })
@@ -2344,7 +2410,7 @@
 
         if (data.cadastro_concluido) {
           limparTimersPix();
-          setStatusPix("Este pagamento já teve o cadastro concluído anteriormente.", "ok");
+          setStatusPix("Este pagamento já teve o cadastro do programa concluído anteriormente.", "ok");
           return;
         }
 
@@ -2382,7 +2448,7 @@
     async function enviarCadastroPix(event) {
       event.preventDefault();
       if (!pagamentoAprovadoAtual || !pedidoPixAtual?.pedido_id) {
-        setStatusPix("O pagamento precisa estar aprovado para concluir o cadastro.", "erro");
+        setStatusPix("O pagamento precisa estar aprovado para concluir o cadastro do programa.", "erro");
         return;
       }
 
@@ -2393,12 +2459,12 @@
       const btnSubmit = document.getElementById("btn-concluir-cadastro");
 
       if (!donoResponsavel || !login || !senha || !servidor) {
-        setStatusPix("Preencha Dono Responsável, Login, Senha e Nome do Servidor.", "erro");
+        setStatusPix("Preencha Dono Responsável, Login do Programa, Senha do Programa e Nome do Servidor.", "erro");
         return;
       }
 
       btnSubmit.disabled = true;
-      setStatusPix("Salvando seu acesso e ativando servidor...", "");
+      setStatusPix("Salvando acesso do programa e ativando servidor...", "");
 
       try {
         const resp = await fetch(`${SUPABASE_URL}/rest/v1/rpc/concluir_cadastro_pix`, {
@@ -2420,16 +2486,31 @@
         const resultado = await resp.json().catch(() => ({}));
         if (!resp.ok || resultado?.ok === false) {
           btnSubmit.disabled = false;
-          setStatusPix(resultado?.erro || resultado?.message || "Erro ao concluir cadastro.", "erro");
+          setStatusPix(resultado?.erro || resultado?.message || "Erro ao concluir cadastro do programa.", "erro");
           return;
         }
 
         document.getElementById("pix-cadastro-form").classList.remove("visivel");
-        setStatusPix("Cadastro concluído com sucesso! Seu acesso foi liberado e o servidor já aparece na lista.", "ok");
+        setStatusPix("Acesso do programa ativado e servidor registrado com sucesso!", "ok");
+
+        if (usuarioSiteLogado?.email) {
+          dispararEmailSupabase({
+            tipo: "confirmacao_compra",
+            email: usuarioSiteLogado.email,
+            login_site: usuarioSiteLogado.login,
+            login_programa: login,
+            servidor,
+            plano: pedidoPixAtual?.plano_nome || "Plano ScanP4jÉ",
+            valor: pedidoPixAtual?.valor || 0
+          });
+        }
+
+        acessoProgramaVinculado = await buscarAcessoProgramaPorLogin(login);
+        atualizarInterfaceConta();
         sincronizarServidoresAtivosSupabase();
       } catch (err) {
         btnSubmit.disabled = false;
-        setStatusPix("Erro de rede ao enviar o cadastro.", "erro");
+        setStatusPix("Erro de rede ao enviar o cadastro do programa.", "erro");
       }
     }
 
