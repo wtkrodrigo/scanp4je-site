@@ -11,22 +11,22 @@
   <style>
     :root {
       --bg-void: #030712;
-      --bg-card: rgba(7, 15, 33, 0.88);
-      --bg-soft: rgba(14, 28, 58, 0.78);
-      --border: rgba(56, 189, 248, 0.24);
-      --border-strong: rgba(59, 130, 246, 0.45);
+      --bg-card: rgba(7, 15, 33, 0.78);
+      --bg-soft: rgba(14, 28, 58, 0.82);
+      --border: rgba(56, 189, 248, 0.28);
+      --border-strong: rgba(59, 130, 246, 0.55);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
       --blue: #2563eb;
       --blue-bright: #3b82f6;
       --cyan: #22d3ee;
       --fire-core: #fb923c;
       --danger: #f87171;
-      --danger-bg: rgba(220, 38, 38, 0.16);
+      --danger-bg: rgba(220, 38, 38, 0.18);
       --ok: #38bdf8;
-      --ok-bg: rgba(2, 132, 199, 0.18);
+      --ok-bg: rgba(2, 132, 199, 0.2);
       --scan-badge: #60a5fa;
-      --scan-bg: rgba(37, 99, 235, 0.22);
+      --scan-bg: rgba(37, 99, 235, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,18 +36,90 @@
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg-void);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.24), transparent 55%),
-        radial-gradient(circle at 85% 18%, rgba(251, 146, 60, 0.10), transparent 45%),
-        linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
+
+    /* FUNDO GLOBAL COM LOBIN.AVIF EM VOLTA DO SITE TODO (ATÉ O FINAL) */
+    .site-wolf-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-void);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .site-wolf-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+      opacity: 0.46;
+      filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
+      animation: siteWolfAnim 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes siteWolfAnim {
+      0% {
+        transform: scaleX(-1) scale(0.96);
+        filter: saturate(1.18) contrast(1.06) brightness(0.95);
+      }
+      100% {
+        transform: scaleX(-1) scale(1.02);
+        filter: saturate(1.34) contrast(1.12) brightness(1.06);
+      }
+    }
+
+    .site-tech-fire-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 45%, rgba(251, 146, 60, 0.14), transparent 45%),
+        radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.20), transparent 50%),
+        linear-gradient(180deg, rgba(3, 7, 18, 0.55) 0%, rgba(3, 7, 18, 0.32) 50%, rgba(3, 7, 18, 0.68) 100%),
+        linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .site-bottom-embers {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        0deg,
+        rgba(239, 68, 68, 0.22) 0%,
+        rgba(251, 146, 60, 0.10) 50%,
+        transparent 100%
+      );
+      animation: emberPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes emberPulse {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    .layer-above {
+      position: relative;
+      z-index: 2;
+    }
 
     .container {
       max-width: 1160px;
@@ -61,7 +133,7 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(14px);
-      background: rgba(3, 7, 18, 0.88);
+      background: rgba(3, 7, 18, 0.86);
       border-bottom: 1px solid var(--border);
     }
 
@@ -135,63 +207,9 @@
       box-shadow: 0 0 26px rgba(56, 189, 248, 0.65);
     }
 
-    /* ENTRADA ABERTA COM LOBIN.AVIF INTEIRO AO FUNDO (SEM CONTORNO EM VOLTA E ESPELHADO P/ ESQUERDA) */
-    .hero-stage {
-      position: relative;
-      margin-top: 18px;
-      min-height: 430px;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .hero-wolf-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .hero-wolf-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      display: block;
-      opacity: 0.56;
-      filter: saturate(1.25) contrast(1.1) drop-shadow(0 0 24px rgba(56, 189, 248, 0.25));
-      animation: wolfFullPulse 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes wolfFullPulse {
-      0% {
-        transform: scaleX(-1) scale(0.98);
-        filter: saturate(1.18) contrast(1.06) brightness(0.96);
-      }
-      100% {
-        transform: scaleX(-1) scale(1.03);
-        filter: saturate(1.32) contrast(1.12) brightness(1.06);
-      }
-    }
-
-    /* Degradê suave nas bordas para o lobo se fundir ao fundo do site sem contorno duro */
-    .hero-blend-mask {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at center, transparent 42%, var(--bg-void) 96%),
-        linear-gradient(180deg, var(--bg-void) 0%, transparent 18%, transparent 82%, var(--bg-void) 100%),
-        linear-gradient(90deg, rgba(3, 7, 18, 0.52) 0%, rgba(3, 7, 18, 0.22) 50%, rgba(3, 7, 18, 0.58) 100%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 36px 12px;
+    /* HERO / INÍCIO */
+    .hero {
+      padding: 40px 0 24px;
       display: grid;
       grid-template-columns: 1.2fr 0.85fr;
       gap: 28px;
@@ -207,14 +225,14 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--cyan);
-      background: rgba(7, 15, 33, 0.75);
+      background: rgba(7, 15, 33, 0.78);
       border: 1px solid rgba(34, 211, 238, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    .hero-content h1 {
+    .hero h1 {
       font-size: clamp(30px, 4.4vw, 44px);
       line-height: 1.12;
       font-weight: 900;
@@ -223,19 +241,19 @@
       text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
     }
 
-    .hero-content h1 span {
+    .hero h1 span {
       display: block;
       background: linear-gradient(90deg, #60a5fa, #22d3ee, #fb923c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-content p {
+    .hero p {
       color: #f1f5f9;
       font-size: 15px;
       margin-bottom: 22px;
       max-width: 610px;
-      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.9);
     }
 
     .cta-row {
@@ -279,9 +297,15 @@
       color: var(--cyan);
     }
 
-    /* CAIXINHA DO PROGRAMA (LOGIN.PNG) */
+    /* CAIXINHA DA DIREITA (LOGIN.PNG) + LOGO CS 1.6 ABAIXO DELA */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .program-box {
-      background: rgba(5, 11, 24, 0.9);
+      background: rgba(5, 11, 24, 0.88);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 14px;
@@ -322,6 +346,47 @@
       color: var(--muted);
     }
 
+    /* LOGO / ARTE CLÁSSICA DO CS 1.6 (CARA COM A ARMA) */
+    .cs16-box {
+      background: rgba(5, 11, 24, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.75);
+    }
+
+    .cs16-thumb {
+      width: 116px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      background: #070e1f;
+    }
+
+    .cs16-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cs16-info strong {
+      display: block;
+      font-size: 13px;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .cs16-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* SEÇÕES */
     .section {
       margin-top: 34px;
@@ -335,6 +400,7 @@
       font-size: 23px;
       font-weight: 800;
       color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
     .section-head p {
@@ -344,10 +410,11 @@
 
     .panel-box {
       background: var(--bg-card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.65);
       overflow-x: auto;
     }
 
@@ -413,7 +480,7 @@
     }
 
     .btn-detalhe {
-      background: rgba(37, 99, 235, 0.18);
+      background: rgba(37, 99, 235, 0.22);
       color: #93c5fd;
       border: 1px solid rgba(59, 130, 246, 0.45);
       border-radius: 8px;
@@ -424,7 +491,7 @@
     }
 
     .btn-detalhe:hover {
-      background: rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.38);
       color: #ffffff;
     }
 
@@ -440,52 +507,10 @@
     .detalhe-card {
       padding: 12px 14px;
       border-left: 3px solid var(--cyan);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border-radius: 8px;
       font-size: 13px;
       color: #cbd5e1;
-    }
-
-    /* BANNER CLÁSSICO CS 1.6 */
-    .cs16-banner {
-      background: linear-gradient(120deg, rgba(10, 22, 48, 0.94), rgba(18, 13, 28, 0.92));
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .cs16-art {
-      width: 190px;
-      height: 112px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: #020617;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cs16-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .cs16-banner h3 {
-      font-size: 17px;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .cs16-banner p {
-      font-size: 13px;
-      color: var(--muted);
     }
 
     .cards-3 {
@@ -496,6 +521,7 @@
 
     .tech-card {
       background: var(--bg-card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
@@ -520,6 +546,7 @@
 
     .shot {
       background: var(--bg-card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -565,55 +592,49 @@
     }
 
     @media (max-width: 880px) {
-      .hero-content {
+      .hero {
         grid-template-columns: 1fr;
-        padding: 28px 8px;
-      }
-      .cs16-banner {
-        grid-template-columns: 1fr;
-      }
-      .cs16-art {
-        width: 100%;
-        height: 130px;
+        padding-top: 28px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#inicio">
-        <span class="brand-dot"></span>
-        <span>SCANP4JÉ</span>
-      </a>
+  <!-- LOBIN.AVIF EM VOLTA DO FUNDO INTEIRO DO SITE (ATÉ O FINAL), ESPELHADO P/ ESQUERDA -->
+  <div class="site-wolf-bg" aria-hidden="true">
+    <img src="lobin.avif" alt="" />
+  </div>
+  <div class="site-tech-fire-layer" aria-hidden="true"></div>
+  <div class="site-bottom-embers" aria-hidden="true"></div>
 
-      <nav class="nav-links" aria-label="Menu principal">
-        <a class="nav-link" href="#inicio">Início</a>
-        <a class="nav-link" href="#banidos">Banidos</a>
-        <a class="nav-link" href="#servidores">Servidores</a>
-        <a class="nav-link" href="#scans-feitos">Scans Feitos</a>
-        <a class="nav-link" href="#prints">Prints</a>
-        <a
-          class="nav-download"
-          href="https://github.com/wtkrodrigo/scanpaje-releases/releases/latest"
-          target="_blank"
-          rel="noopener"
-        >
-          Download
+  <div class="layer-above">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#inicio">
+          <span class="brand-dot"></span>
+          <span>SCANP4JÉ</span>
         </a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- ENTRADA COM LOBO INTEIRO ESPELHADO AO FUNDO E LOGIN.PNG NA CAIXINHA -->
-    <section class="hero-stage" id="inicio">
-      <div class="hero-wolf-bg" aria-hidden="true">
-        <img src="lobin.avif" alt="" />
+        <nav class="nav-links" aria-label="Menu principal">
+          <a class="nav-link" href="#inicio">Início</a>
+          <a class="nav-link" href="#banidos">Banidos</a>
+          <a class="nav-link" href="#servidores">Servidores</a>
+          <a class="nav-link" href="#scans-feitos">Scans Feitos</a>
+          <a class="nav-link" href="#prints">Prints</a>
+          <a
+            class="nav-download"
+            href="https://github.com/wtkrodrigo/scanpaje-releases/releases/latest"
+            target="_blank"
+            rel="noopener"
+          >
+            Download
+          </a>
+        </nav>
       </div>
-      <div class="hero-blend-mask" aria-hidden="true"></div>
+    </header>
 
-      <div class="hero-content">
+    <main class="container">
+      <section class="hero" id="inicio">
         <div>
           <div class="status-pill">ScanP4jÉ v1.1.6 • Scanner de Cheater e Demo • Atualização Semanal</div>
           <h1>
@@ -641,253 +662,250 @@
           </div>
         </div>
 
-        <div class="program-box">
-          <div class="program-box-top">
-            <span>scanpaje.exe // login</span>
-            <span>v1.1.6</span>
+        <div class="right-stack">
+          <!-- CAIXINHA DA DIREITA: LOGIN.PNG -->
+          <div class="program-box">
+            <div class="program-box-top">
+              <span>scanpaje.exe // login</span>
+              <span>v1.1.6</span>
+            </div>
+            <div class="program-box-img">
+              <img src="login.png" alt="Tela de login do programa ScanP4jÉ v1.1.6" />
+            </div>
+            <p class="program-box-caption">
+              Tela de início e login do ScanP4jÉ v1.1.6.
+            </p>
           </div>
-          <div class="program-box-img">
-            <img src="login.png" alt="Tela de login do programa ScanP4jÉ v1.1.6" />
-          </div>
-          <p class="program-box-caption">
-            Tela de início e login do ScanP4jÉ v1.1.6.
-          </p>
-        </div>
-      </div>
-    </section>
 
-    <!-- BANIDOS: FICA VAZIO ATÉ SINCRONIZAR QUEM FOR FLAGADO COM HACK -->
-    <section class="section" id="banidos">
-      <div class="section-head">
-        <h2>Banidos</h2>
-        <p>Atualizado automaticamente quando o scanner flagra alguém com cheater/hack no Supabase.</p>
-      </div>
-      <div class="panel-box">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nick</th>
-              <th>Detecção / Motivo</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="lista-banidos-body">
-            <tr>
-              <td class="empty-row" colspan="4">Nenhum banimento sincronizado no momento.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+          <!-- LOGO / ARTE CLÁSSICA DO CS 1.6 (CARA COM A ARMA) -->
+          <div class="cs16-box">
+            <div class="cs16-thumb" aria-hidden="true">
+              <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="csCardBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0a1933" />
+                    <stop offset="100%" stop-color="#26131d" />
+                  </linearGradient>
+                </defs>
+                <rect width="180" height="120" fill="url(#csCardBg)" />
+                <circle cx="132" cy="36" r="26" fill="rgba(251,146,60,0.18)" />
+                <circle cx="62" cy="34" r="12" fill="#38bdf8" />
+                <path d="M38 31 Q62 15 86 31 L82 37 Q62 25 42 37 Z" fill="#1d4ed8" />
+                <path d="M41 50 Q62 45 83 50 L89 102 L35 102 Z" fill="#1e3a8a" />
+                <!-- Arma -->
+                <rect x="64" y="62" width="74" height="7" rx="2" fill="#f8fafc" />
+                <rect x="78" y="69" width="11" height="15" rx="2" fill="#94a3b8" />
+                <rect x="122" y="60" width="18" height="4" fill="#fb923c" />
+                <text x="98" y="112" fill="#e2e8f0" font-size="9" font-weight="800" letter-spacing="1.5">
+                  CS 1.6
+                </text>
+              </svg>
+            </div>
+            <div class="cs16-info">
+              <strong>Counter-Strike 1.6</strong>
+              <span>Scanner de cheater, hack e análise de demo .dem.</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- SERVIDORES: PUXA AUTOMATICAMENTE APENAS O SERVIDOR QUANDO ESTIVER ATIVO -->
-    <section class="section" id="servidores">
-      <div class="section-head">
-        <h2>Servidores</h2>
-        <p>Servidores com plano ativo sincronizados automaticamente do cadastro (sem dados de login/senha).</p>
-      </div>
-      <div class="panel-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Servidor</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="lista-servidores-body">
-            <tr>
-              <td class="empty-row" colspan="2">Nenhum servidor ativo listado no momento.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- BANIDOS -->
+      <section class="section" id="banidos">
+        <div class="section-head">
+          <h2>Banidos</h2>
+          <p>Atualizado automaticamente quando o scanner flagra alguém com cheater/hack no Supabase.</p>
+        </div>
+        <div class="panel-box">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nick</th>
+                <th>Detecção / Motivo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lista-banidos-body">
+              <tr>
+                <td class="empty-row" colspan="4">Nenhum banimento sincronizado no momento.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- SCANS FEITOS COM DETALHES EXPANSÍVEIS NO SITE -->
-    <section class="section" id="scans-feitos">
-      <div class="section-head">
-        <h2>Scans Feitos</h2>
-        <p>Histórico de scans realizados com botão para exibir os detalhes ali mesmo no site.</p>
-      </div>
-      <div class="panel-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Scan Feito</th>
-              <th>Nick / Alvo</th>
-              <th>Status</th>
-              <th>Detalhes</th>
-            </tr>
-          </thead>
-          <tbody id="lista-scans-body">
-            <tr>
-              <td>Scan #002</td>
-              <td>TT - p4JÃ©</td>
-              <td><span class="badge-scan">SCAN REALIZADO</span></td>
-              <td>
-                <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-2', this)">
-                  Exibir detalhes
-                </button>
-              </td>
-            </tr>
-            <tr class="detalhe-linha" id="det-2">
-              <td colspan="4">
-                <div class="detalhe-card">
-                  <strong>Detalhes do Scan #002:</strong> Alvo <code>TT - p4JÃ©</code> • Scanner de cheater,
-                  módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6.
-                </div>
-              </td>
-            </tr>
+      <!-- SERVIDORES -->
+      <section class="section" id="servidores">
+        <div class="section-head">
+          <h2>Servidores</h2>
+          <p>Servidores com plano ativo sincronizados automaticamente do cadastro (sem dados de login/senha).</p>
+        </div>
+        <div class="panel-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Servidor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lista-servidores-body">
+              <tr>
+                <td class="empty-row" colspan="2">Nenhum servidor ativo listado no momento.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <tr>
-              <td>Scan #001</td>
-              <td>TT - p4JÃ©</td>
-              <td><span class="badge-scan">SCAN REALIZADO</span></td>
-              <td>
-                <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-1', this)">
-                  Exibir detalhes
-                </button>
-              </td>
-            </tr>
-            <tr class="detalhe-linha" id="det-1">
-              <td colspan="4">
-                <div class="detalhe-card">
-                  <strong>Detalhes do Scan #001:</strong> Alvo <code>TT - p4JÃ©</code> • Scan sincronizado com
-                  registro salvo.
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- SCANS FEITOS -->
+      <section class="section" id="scans-feitos">
+        <div class="section-head">
+          <h2>Scans Feitos</h2>
+          <p>Histórico de scans realizados com botão para exibir os detalhes ali mesmo no site.</p>
+        </div>
+        <div class="panel-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Scan Feito</th>
+                <th>Nick / Alvo</th>
+                <th>Status</th>
+                <th>Detalhes</th>
+              </tr>
+            </thead>
+            <tbody id="lista-scans-body">
+              <tr>
+                <td>Scan #002</td>
+                <td>TT - p4JÃ©</td>
+                <td><span class="badge-scan">SCAN REALIZADO</span></td>
+                <td>
+                  <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-2', this)">
+                    Exibir detalhes
+                  </button>
+                </td>
+              </tr>
+              <tr class="detalhe-linha" id="det-2">
+                <td colspan="4">
+                  <div class="detalhe-card">
+                    <strong>Detalhes do Scan #002:</strong> Alvo <code>TT - p4JÃ©</code> • Scanner de cheater,
+                    módulos, DLLs, scripts e leitura de demo concluída no ScanP4jÉ v1.1.6.
+                  </div>
+                </td>
+              </tr>
 
-    <!-- RECURSOS DE SCANNER E DEMO + VISUAL CLÁSSICO CS 1.6 -->
-    <section class="section" id="recursos">
-      <div class="section-head">
-        <h2>Scanner de Cheater e Análise de Demo</h2>
-        <p>Atualização semanal acompanhando o cenário de 2026 e preparado para 2027.</p>
-      </div>
+              <tr>
+                <td>Scan #001</td>
+                <td>TT - p4JÃ©</td>
+                <td><span class="badge-scan">SCAN REALIZADO</span></td>
+                <td>
+                  <button class="btn-detalhe" type="button" onclick="alternarDetalhe('det-1', this)">
+                    Exibir detalhes
+                  </button>
+                </td>
+              </tr>
+              <tr class="detalhe-linha" id="det-1">
+                <td colspan="4">
+                  <div class="detalhe-card">
+                    <strong>Detalhes do Scan #001:</strong> Alvo <code>TT - p4JÃ©</code> • Scan sincronizado com
+                    registro salvo.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="cs16-banner">
-        <div class="cs16-art" aria-hidden="true">
-          <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0b1d3a" />
-                <stop offset="100%" stop-color="#1f1424" />
-              </linearGradient>
-            </defs>
-            <rect width="240" height="140" fill="url(#csBg)" />
-            <circle cx="175" cy="42" r="34" fill="rgba(251,146,60,0.16)" />
-            <circle cx="65" cy="95" r="42" fill="rgba(34,211,238,0.14)" />
-            <!-- Silhueta tática clássica (soldado/CT armado) -->
-            <circle cx="88" cy="40" r="13" fill="#38bdf8" opacity="0.9" />
-            <path d="M62 37 Q88 20 114 37 L110 43 Q88 31 66 43 Z" fill="#1d4ed8" />
-            <path d="M66 58 Q88 52 110 58 L116 116 L60 116 Z" fill="#1e3a8a" />
-            <!-- Rifle/arma tática -->
-            <rect x="92" y="70" width="76" height="8" rx="2" fill="#e2e8f0" />
-            <rect x="108" y="78" width="12" height="16" rx="2" fill="#94a3b8" />
-            <rect x="156" y="68" width="18" height="5" fill="#fb923c" />
-            <text x="128" y="128" fill="#cbd5e1" font-size="11" font-weight="800" letter-spacing="2">
-              COUNTER-STRIKE 1.6
-            </text>
-          </svg>
+      <!-- RECURSOS -->
+      <section class="section" id="recursos">
+        <div class="section-head">
+          <h2>Scanner de Cheater e Análise de Demo</h2>
+          <p>Atualização semanal acompanhando o cenário de 2026 e preparado para 2027.</p>
         </div>
-        <div>
-          <h3>Foco Total em Counter-Strike 1.6</h3>
-          <p>
-            Feito para auditoria rápida de jogadores suspeitos em partidas e campeonatos de CS 1.6:
-            varredura de arquivos e processos suspeitos, inspeção de demos <code>.dem</code> com trechos
-            de averiguação e abertura direta no jogo.
-          </p>
+        <div class="cards-3">
+          <div class="tech-card">
+            <h3>Scanner para Pegar Cheater e Hack</h3>
+            <p>
+              Verifica aimbot/script, wallhack, opengl32, speed hack, bunny hop automático, DLL suspeita,
+              arquivos .asi/.ahk e injetor/macro.
+            </p>
+          </div>
+          <div class="tech-card">
+            <h3>Scanner de Demo e Assistir no CS 1.6</h3>
+            <p>
+              Lê arquivos <code>.dem</code>, mostra mapa, chunks/frames, SHA-256, pontos de averiguação
+              e abre direto no CS 1.6.
+            </p>
+          </div>
+          <div class="tech-card">
+            <h3>Relatórios TXT e HTML</h3>
+            <p>
+              Gera registro organizado para conferência rápida de scans, averiguações e histórico.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="cards-3">
-        <div class="tech-card">
-          <h3>Scanner para Pegar Cheater e Hack</h3>
-          <p>
-            Verifica aimbot/script, wallhack, opengl32, speed hack, bunny hop automático, DLL suspeita,
-            arquivos .asi/.ahk e injetor/macro.
-          </p>
+      <!-- PRINTS -->
+      <section class="section" id="prints">
+        <div class="section-head">
+          <h2>Prints do Programa</h2>
+          <p>Telas reais do ScanP4jÉ v1.1.6 com foco aproximado na janela.</p>
         </div>
-        <div class="tech-card">
-          <h3>Scanner de Demo e Assistir no CS 1.6</h3>
-          <p>
-            Lê arquivos <code>.dem</code>, mostra mapa, chunks/frames, SHA-256, pontos de averiguação
-            e abre direto no CS 1.6.
-          </p>
+        <div class="gallery">
+          <div class="shot">
+            <div class="shot-img">
+              <img src="login.png" alt="Tela inicial e login ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Início e Login</h3>
+              <p>Acesso inicial com versão v1.1.6.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="abascan-demo.png" alt="Aba scan e demo ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Aba Scan e Demo</h3>
+              <p>Funções de scan de cheater e análise de demo.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="Scan-Feitos.png" alt="Scans feitos ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Scans Feitos</h3>
+              <p>Histórico de scans realizados.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="relatorio-demo.png" alt="Relatório de demo ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Relatório de Demo</h3>
+              <p>Análise de demo e abertura no CS 1.6.</p>
+            </div>
+          </div>
+          <div class="shot">
+            <div class="shot-img">
+              <img src="relatorio-scan-html.png" alt="Relatório HTML ScanP4jÉ" />
+            </div>
+            <div class="shot-txt">
+              <h3>Relatório HTML</h3>
+              <p>Resumo detalhado no navegador.</p>
+            </div>
+          </div>
         </div>
-        <div class="tech-card">
-          <h3>Relatórios TXT e HTML</h3>
-          <p>
-            Gera registro organizado para conferência rápida de scans, averiguações e histórico.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PRINTS -->
-    <section class="section" id="prints">
-      <div class="section-head">
-        <h2>Prints do Programa</h2>
-        <p>Telas reais do ScanP4jÉ v1.1.6 com foco aproximado na janela.</p>
-      </div>
-      <div class="gallery">
-        <div class="shot">
-          <div class="shot-img">
-            <img src="login.png" alt="Tela inicial e login ScanP4jÉ" />
-          </div>
-          <div class="shot-txt">
-            <h3>Início e Login</h3>
-            <p>Acesso inicial com versão v1.1.6.</p>
-          </div>
-        </div>
-        <div class="shot">
-          <div class="shot-img">
-            <img src="abascan-demo.png" alt="Aba scan e demo ScanP4jÉ" />
-          </div>
-          <div class="shot-txt">
-            <h3>Aba Scan e Demo</h3>
-            <p>Funções de scan de cheater e análise de demo.</p>
-          </div>
-        </div>
-        <div class="shot">
-          <div class="shot-img">
-            <img src="Scan-Feitos.png" alt="Scans feitos ScanP4jÉ" />
-          </div>
-          <div class="shot-txt">
-            <h3>Scans Feitos</h3>
-            <p>Histórico de scans realizados.</p>
-          </div>
-        </div>
-        <div class="shot">
-          <div class="shot-img">
-            <img src="relatorio-demo.png" alt="Relatório de demo ScanP4jÉ" />
-          </div>
-          <div class="shot-txt">
-            <h3>Relatório de Demo</h3>
-            <p>Análise de demo e abertura no CS 1.6.</p>
-          </div>
-        </div>
-        <div class="shot">
-          <div class="shot-img">
-            <img src="relatorio-scan-html.png" alt="Relatório HTML ScanP4jÉ" />
-          </div>
-          <div class="shot-txt">
-            <h3>Relatório HTML</h3>
-            <p>Resumo detalhado no navegador.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      ScanP4jÉ v1.1.6 • Scanner de Cheater, Hack e Demo CS 1.6
-    </footer>
-  </main>
+      <footer>
+        ScanP4jÉ v1.1.6 • Scanner de Cheater, Hack e Demo CS 1.6
+      </footer>
+    </main>
+  </div>
 
   <script>
     function alternarDetalhe(idLinha, botao) {
@@ -897,15 +915,11 @@
       botao.textContent = aberta ? "Ocultar detalhes" : "Exibir detalhes";
     }
 
-    // Configure com a URL e chave pública (anon) do seu projeto Supabase
     const SUPABASE_URL = "";
     const SUPABASE_ANON_KEY = "";
 
-    // Tabela de banidos (preenchida quando o scanner flagra cheater/hack)
     const TABELA_BANIDOS = "banidos";
 
-    // Tabela de cadastros/clientes de servidores
-    // Seleciona APENAS a coluna do nome do servidor e filtra pelo status/plano ativo
     const TABELA_SERVIDORES = "clientes";
     const COLUNA_SERVIDOR = "servidor";
     const COLUNA_STATUS_SERVIDOR = "status";
